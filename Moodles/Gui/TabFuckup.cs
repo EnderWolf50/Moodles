@@ -122,7 +122,7 @@ public static unsafe class TabFuckup
                 if (ImGui.Button(Loc.T("Me"))) Status.Applier = Player.NameWithWorld;
                 ImGui.SameLine();
                 ImGuiEx.EnumCombo(Loc.T("Type"), ref Status.Type, UICommon.StatusTypeNames());
-                if (ImGui.Button(Loc.T("Add")))
+                if (ImGui.Button(Loc.Label("Add")))
                 {
                     Status.GUID = Guid.NewGuid();
                     Status.ExpiresAt = Utils.Time + Duration * 1000;
@@ -146,7 +146,7 @@ public static unsafe class TabFuckup
                 ImGui.SetNextItemWidth(100f);
                 ImGui.InputInt(Loc.T("Random buffs"), ref Cnt);
                 ImGui.SameLine();
-                if (ImGui.Button(Loc.T("add")))
+                if (ImGui.Button(Loc.Label("add")))
                 {
                     for (var i = 0; i < Cnt; i++)
                     {

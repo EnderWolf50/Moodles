@@ -12,6 +12,7 @@
 ## Changes
 
 - Traditional Chinese (Taiwan) interface localization: added `Moodles/Loc.cs`, embedded `Moodles/Localization/zh-TW.json` (209 catalog entries) in `Moodles/Moodles.csproj`, recorded the string audit in `docs/zh-TW-inventory.tsv`, and wrapped the player-facing strings of the `Gui/` tabs, `OtterGuiHandlers/`, `Commands/MoodleCommandProcessor.cs` (command help and chat feedback), `Data/MyStatus.cs`, `Utils.cs` and the two `EzCmd` help texts with `Loc.T`/`Loc.F`/`Loc.Label` (active only when Dalamud's `UiLanguage == "tw"`, English otherwise). The Presets, Automation, Whitelist, Settings and Cleanup tab names use `Loc.Label`, so their ImGui IDs stay English. The status category (`Positive`, `Negative`, `Special`) and icon sort (`Numerical`, `Alphabetical`) enums are drawn through name dictionaries in `Gui/UICommon.cs` instead of ECommons' member-name labels. Moodle titles and descriptions, preset and automation names, and stored defaults (`Unnamed`, `Unknown-Player`) stay English. The debugger tab and `IPCTester.cs` are left English. Hard-coded: `Description` and `Punchline` in `Moodles/Moodles.json`. Text drawn by OtterGui and ECommons cannot be reached; it is listed in `.local/zh_tw/kept/Moodles.tsv` of the home repository.
+- Traditional Chinese review fixes (Codex `gpt-6.2-sol` review, `.local/zh_tw/review/Moodles.tsv` of the home repository): 33 of 36 suggestions applied, among them Positive/Negative as the game's 強化效果/弱化效果, Home World as 原始伺服器 (the user's World = 伺服器), and the restored Popup Text in the fly text settings. The three that rendered Duty as 副本任務 were not applied: the game writes Duty as 任務 (Addon:2500, 任務搜尋器). The Cleanup tab's `Add` and `add` buttons both translated to 新增 and so shared one ImGui ID while running different actions; they use `Loc.Label` now (`Moodles/Gui/TabFuckup.cs:125`, `:149`).
 
 Survey for the Taiwan client, 2026-12-03:
 
@@ -49,6 +50,7 @@ Pending in the Taiwan client:
 - Presets and automation apply on job or gearset change.
 - The fly text and status hit VFX play when a Moodle is applied.
 - With Dalamud language set to `tw`, check the tabs (Presets, Automation, Whitelist, Settings, and Cleanup after enabling it in Settings), the Moodle editor labels and tooltips, the icon selector (Favourites and status category headers, sorting combo), the status category radio buttons, `/moodle help` and a failing `/moodle` command (chat), and the duration drag-box labels; then switch Dalamud to English and check they revert to English and the saved window layout is unchanged.
+- In the Cleanup tab under `tw`, the first 新增 adds the edited status and the second applies the given number of random buffs.
 
 ## Rebase policy
 
