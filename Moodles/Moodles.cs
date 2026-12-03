@@ -31,13 +31,14 @@ public class Moodles : IDalamudPlugin
     public Moodles(IDalamudPluginInterface pi)
     {
         P = this;
+        Loc.Init(pi);
         ECommonsMain.Init(pi, this);
         new TickScheduler(() =>
         {
             Config = EzConfig.Init<Config>();
             EzConfigGui.Init(UI.Draw);
-            EzCmd.Add("/moodles", ToggleUi, "Open plugin interface");
-            EzCmd.Add("/moodle", MoodleCommandProcessor.Process, "Add or remove moodles");
+            EzCmd.Add("/moodles", ToggleUi, Loc.T("Open plugin interface"));
+            EzCmd.Add("/moodle", MoodleCommandProcessor.Process, Loc.T("Add or remove moodles"));
             Memory = new();
             CommonProcessor = new();
             OtterGuiHandler = new();
@@ -241,6 +242,7 @@ public class Moodles : IDalamudPlugin
         Safe(() => IPCProcessor?.Dispose());
         Safe(() => CommonProcessor?.Dispose());
         Safe(() => Memory?.Dispose());
+        Loc.Dispose();
         ECommonsMain.Dispose();
         P = null;
     }

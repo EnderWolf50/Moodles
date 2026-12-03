@@ -18,6 +18,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <EmbeddedResource Include="Localization\zh-TW.json" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\ECommons\ECommons\ECommons.csproj" />
         <ProjectReference Include="..\OtterGui\OtterGui.csproj" />
     </ItemGroup>

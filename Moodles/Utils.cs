@@ -42,11 +42,11 @@ public static unsafe partial class Utils
         {
             if(P.IPCProcessor.ApplyStatusesToPair.TryInvoke(Player.NameWithWorld ?? "", target.GetNameWithWorld(), list, false))
             {
-                Notify.Info($"Broadcast success");
+                Notify.Info(Loc.T("Broadcast success"));
             }
             else
             {
-                Notify.Error("Broadcast failed");
+                Notify.Error(Loc.T("Broadcast failed"));
             }
         }
     }
@@ -57,17 +57,17 @@ public static unsafe partial class Utils
         preparedStatus.Applier = Player.NameWithWorld ?? "";
         if(!preparedStatus.IsValid(out var error))
         {
-            Notify.Error($"Could not apply status: {error}");
+            Notify.Error(Loc.F("Could not apply status: {0}", error));
         }
         else
         {
             if(P.IPCProcessor.ApplyStatusesToPair.TryInvoke(Player.NameWithWorld ?? "", target.GetNameWithWorld(), [preparedStatus.ToStatusInfoTuple()], true))
             {
-                Notify.Info($"Broadcast success");
+                Notify.Info(Loc.T("Broadcast success"));
             }
             else
             {
-                Notify.Error("Broadcast failed");
+                Notify.Error(Loc.T("Broadcast failed"));
             }
         }
     }
@@ -86,19 +86,19 @@ public static unsafe partial class Utils
         {
             ImGui.SameLine();
             ImGui.SetNextItemWidth(30);
-            ImGui.DragInt("D", ref Days, 0.1f, 0, 999);
+            ImGui.DragInt(Loc.T("D"), ref Days, 0.1f, 0, 999);
             if(ImGui.IsItemDeactivatedAfterEdit()) modified = true;
             ImGui.SameLine();
             ImGui.SetNextItemWidth(30);
-            ImGui.DragInt("H##h", ref Hours, 0.1f, 0, 23);
+            ImGui.DragInt(Loc.T("H##h"), ref Hours, 0.1f, 0, 23);
             if(ImGui.IsItemDeactivatedAfterEdit()) modified = true;
             ImGui.SameLine();
             ImGui.SetNextItemWidth(30);
-            ImGui.DragInt("M##m", ref Minutes, 0.1f, 0, 59);
+            ImGui.DragInt(Loc.T("M##m"), ref Minutes, 0.1f, 0, 59);
             if(ImGui.IsItemDeactivatedAfterEdit()) modified = true;
             ImGui.SameLine();
             ImGui.SetNextItemWidth(30);
-            ImGui.DragInt("S##s", ref Seconds, 0.1f, 0, 59);
+            ImGui.DragInt(Loc.T("S##s"), ref Seconds, 0.1f, 0, 59);
             if(ImGui.IsItemDeactivatedAfterEdit()) modified = true;
 
         }
@@ -202,14 +202,14 @@ public static unsafe partial class Utils
         return ret;
     }
 
-    public static string PrintRange(this IEnumerable<string> s, out string FullList, string noneStr = "Any")
+    public static string PrintRange(this IEnumerable<string> s, out string FullList, string? noneStr = null)
     {
         FullList = null!;
         var list = s.ToArray();
-        if(list.Length == 0) return noneStr;
+        if(list.Length == 0) return noneStr ?? Loc.T("Any");
         if(list.Length == 1) return list[0].ToString();
         FullList = list.Select(x => x.ToString()).Join("\n");
-        return $"{list.Length} selected";
+        return Loc.F("{0} selected", list.Length);
     }
 
     public static string Censor(this string s, string censored)
@@ -377,15 +377,15 @@ public static unsafe partial class Utils
             if(nullTerminator) str.AddText("\0");
             return str.Build();
         ParseError:
-            error = "Error: Opening and closing elements mismatch.";
+            error = Loc.T("Error: Opening and closing elements mismatch.");
             return new SeStringBuilder().AddText($"{error}\0").Build();
         ColorError:
-            error = "Error: Color is out of range.";
+            error = Loc.T("Error: Color is out of range.");
             return new SeStringBuilder().AddText($"{error}\0").Build();
         }
         catch(Exception e)
         {
-            error = "Error: please check syntax.";
+            error = Loc.T("Error: please check syntax.");
             return new SeStringBuilder().AddText($"{error}\0").Build();
         }
     }

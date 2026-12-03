@@ -129,7 +129,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
 
         private void CopyToClipboardButton(Vector2 vector)
         {
-            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), vector, "Copy to clipboard.", Selected == null, true)) return;
+            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), vector, Loc.T("Copy to clipboard."), Selected == null, true)) return;
             if(Selected != null)
             {
                 var copy = Selected.JSONClone();
@@ -140,7 +140,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
 
         private void ImportButton(Vector2 size)
         {
-            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, "Try to import a moodle from your clipboard.", false,
+            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, Loc.T("Try to import a moodle from your clipboard."), false,
                     true))
                 return;
 
@@ -152,7 +152,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
             }
             catch
             {
-                Notify.Error("Could not import data from clipboard.");
+                Notify.Error(Loc.T("Could not import data from clipboard."));
             }
         }
 
@@ -163,7 +163,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
 
         private void NewMoodleButton(Vector2 size)
         {
-            if(ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create new status", false,
+            if(ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, Loc.T("Create new status"), false,
                     true))
             {
                 ClipboardText = null;
@@ -179,7 +179,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
 
             if(NewName == "")
             {
-                Notify.Error($"Name can not be empty!");
+                Notify.Error(Loc.T("Name can not be empty!"));
                 return;
             }
 
@@ -195,13 +195,13 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
                     }
                     else
                     {
-                        Notify.Error($"Invalid clipboard data");
+                        Notify.Error(Loc.T("Invalid clipboard data"));
                     }
                 }
                 catch(Exception e)
                 {
                     e.LogVerbose();
-                    Notify.Error($"Error: {e.Message}");
+                    Notify.Error(Loc.F("Error: {0}", e.Message));
                 }
             }
             else if(CloneStatus != null)
@@ -219,7 +219,7 @@ public sealed class MoodleFileSystem : FileSystem<MyStatus>, IDisposable
                 catch(Exception e)
                 {
                     e.LogVerbose();
-                    Notify.Error($"This name already exists!");
+                    Notify.Error(Loc.T("This name already exists!"));
                 }
             }
 

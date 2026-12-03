@@ -47,13 +47,13 @@ public static class HeaderDrawer
             => current
                 ? new Button
                 {
-                    Description = "Toggle incognito mode off.",
+                    Description = Loc.T("Toggle incognito mode off."),
                     Icon = FontAwesomeIcon.EyeSlash,
                     OnClick = () => setter(false),
                 }
                 : new Button
                 {
-                    Description = "Toggle incognito mode on.",
+                    Description = Loc.T("Toggle incognito mode on."),
                     Icon = FontAwesomeIcon.Eye,
                     OnClick = () => setter(true),
                 };

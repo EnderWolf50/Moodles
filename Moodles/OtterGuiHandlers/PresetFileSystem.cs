@@ -127,7 +127,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
 
         private void CopyToClipboardButton(Vector2 vector)
         {
-            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), vector, "Copy to clipboard.", Selected == null, true)) return;
+            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), vector, Loc.T("Copy to clipboard."), Selected == null, true)) return;
             if(Selected != null)
             {
                 var copy = Selected.JSONClone();
@@ -138,7 +138,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
 
         private void ImportButton(Vector2 size)
         {
-            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, "Try to import a profile from your clipboard.", false,
+            if(!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), size, Loc.T("Try to import a profile from your clipboard."), false,
                     true))
                 return;
 
@@ -150,7 +150,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
             }
             catch
             {
-                Notify.Error("Could not import data from clipboard.");
+                Notify.Error(Loc.T("Could not import data from clipboard."));
             }
         }
 
@@ -161,7 +161,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
 
         private void NewItem(Vector2 size)
         {
-            if(ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create new preset", false,
+            if(ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, Loc.T("Create new preset"), false,
                     true))
             {
                 ClipboardText = null;
@@ -177,7 +177,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
 
             if(NewName == "")
             {
-                Notify.Error($"Name can not be empty!");
+                Notify.Error(Loc.T("Name can not be empty!"));
                 return;
             }
 
@@ -200,7 +200,7 @@ public sealed class PresetFileSystem : FileSystem<Preset>, IDisposable
                 catch(Exception e)
                 {
                     e.LogVerbose();
-                    Notify.Error($"This name already exists!");
+                    Notify.Error(Loc.T("This name already exists!"));
                 }
             }
 

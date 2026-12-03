@@ -26,11 +26,11 @@ public static unsafe class UI
         if(EzThrottler.Throttle("PeriodicConfigSave", 30 * 1000)) EzConfig.Save();
         ImGuiEx.EzTabBar("##main", [
             ("Moodles", TabMoodles.Draw, null, true),
-            ("Presets", TabPresets.Draw, null, true),
-            ("Automation", TabAutomation.Draw, null, true),
-            ("Whitelist", TabWhitelist.Draw, null, true),
-            ("Settings", TabSettings.Draw, null, true),
-            (C.FuckupTab?"Cleanup":null, TabFuckup.Draw, ImGuiColors.DalamudGrey, true),
+            (Loc.Label("Presets"), TabPresets.Draw, null, true),
+            (Loc.Label("Automation"), TabAutomation.Draw, null, true),
+            (Loc.Label("Whitelist"), TabWhitelist.Draw, null, true),
+            (Loc.Label("Settings"), TabSettings.Draw, null, true),
+            (C.FuckupTab?Loc.Label("Cleanup"):null, TabFuckup.Draw, ImGuiColors.DalamudGrey, true),
             (C.Debug?"Debugger":null, DrawDebugger, ImGuiColors.DalamudGrey, true),
             InternalLog.ImGuiTab(C.Debug),
             ]);

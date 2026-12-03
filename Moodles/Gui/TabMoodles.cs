@@ -33,7 +33,7 @@ public static class TabMoodles
             return;
         {
             var cur = new Vector2(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - UI.StatusIconSize.X * 2, ImGui.GetCursorPosY()) - new Vector2(10, 0);
-            if (ImGui.Button("Apply to Yourself"))
+            if (ImGui.Button(Loc.T("Apply to Yourself")))
             {
                 Utils.GetMyStatusManager(Player.NameWithWorld).AddOrUpdate(Selected.PrepareToApply(AsPermanent ? PrepareOptions.Persistent : PrepareOptions.NoOption), UpdateSource.StatusTuple);
             }
@@ -42,7 +42,7 @@ public static class TabMoodles
             var isGSpeak = Svc.Targets.Target is IPlayerCharacter pc && Utils.GSpeakPlayerNames.Contains(pc.GetNameWithWorld());
             var dis = Svc.Targets.Target is not IPlayerCharacter;
             if (dis) ImGui.BeginDisabled();
-            var buttonText = dis ? "No Target Selected" : $"Apply to Target ({(isGSpeak ? "via GagSpeak" : "Locally")})";
+            var buttonText = dis ? Loc.T("No Target Selected") : Loc.F("Apply to Target ({0})", isGSpeak ? Loc.T("via GagSpeak") : Loc.T("Locally"));
             if (ImGui.Button(buttonText))
             {
                 try
@@ -72,7 +72,7 @@ public static class TabMoodles
 
                 // Title Field
                 ImGuiEx.RightFloat("TitleCharLimit", () => ImGuiEx.TextV(ImGuiColors.DalamudGrey2, $"{Selected.Title.Length}/150"), out _, ImGui.GetContentRegionAvail().X + ImGui.GetCursorPosX() + ImGui.GetStyle().CellPadding.X + 5);
-                ImGuiEx.TextV($"Title:");
+                ImGuiEx.TextV(Loc.T("Title:"));
                 Formatting();
                 {
                     Utils.ParseBBSeString(Selected.Title, out var error);
@@ -83,7 +83,7 @@ public static class TabMoodles
                 }
                 if (Selected.Title.Length == 0)
                 {
-                    ImGuiEx.HelpMarker("Title can not be empty", EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
+                    ImGuiEx.HelpMarker(Loc.T("Title can not be empty"), EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
                 }
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
@@ -96,15 +96,15 @@ public static class TabMoodles
                 // Icon Field
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Icon:");
+                ImGuiEx.TextV(Loc.T("Icon:"));
                 if (Selected.IconID == 0)
                 {
-                    ImGuiEx.HelpMarker("You must select an icon", EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
+                    ImGuiEx.HelpMarker(Loc.T("You must select an icon"), EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
                 }
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 var selinfo = Utils.GetIconInfo((uint)Selected.IconID);
-                if (ImGui.BeginCombo("##sel", $"Icon: #{Selected.IconID} {selinfo?.Name}", ImGuiComboFlags.HeightLargest))
+                if (ImGui.BeginCombo("##sel", Loc.F("Icon: #{0} {1}", Selected.IconID, selinfo?.Name), ImGuiComboFlags.HeightLargest))
                 {
                     var cursor = ImGui.GetCursorPos();
                     ImGui.Dummy(new Vector2(100, ImGuiHelpers.MainViewport.Size.Y * C.SelectorHeight / 100));
@@ -125,16 +125,16 @@ public static class TabMoodles
                 // Custom VFX Field
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Custom VFX path:");
-                ImGuiEx.HelpMarker("You may select a custom VFX to play upon application.");
+                ImGuiEx.TextV(Loc.T("Custom VFX path:"));
+                ImGuiEx.HelpMarker(Loc.T("You may select a custom VFX to play upon application."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 var currentPath = Selected.CustomFXPath;
-                if (ImGui.BeginCombo("##vfx", $"VFX: {currentPath}", ImGuiComboFlags.HeightLargest))
+                if (ImGui.BeginCombo("##vfx", Loc.F("VFX: {0}", currentPath), ImGuiComboFlags.HeightLargest))
                 {
                     for (var i = 0; i < P.CommonProcessor.StatusEffectPaths.Count; i++)
                     {
-                        if (ImGui.Selectable(P.CommonProcessor.StatusEffectPaths[i])) Selected.CustomFXPath = P.CommonProcessor.StatusEffectPaths[i];
+                        if (ImGui.Selectable(Loc.T(P.CommonProcessor.StatusEffectPaths[i]))) Selected.CustomFXPath = P.CommonProcessor.StatusEffectPaths[i];
                     }
 
                     if (Selected.CustomFXPath == "Clear")
@@ -149,8 +149,8 @@ public static class TabMoodles
 
                 // Stack Field
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Stacks:");
-                ImGuiEx.HelpMarker("Where the game data contains information about sequential status effect stacks you can select the desired number here. Not all status effects that have stacks follow the same logic due to inconsistencies so the icon you're looking for may be elsewhere.");
+                ImGuiEx.TextV(Loc.T("Stacks:"));
+                ImGuiEx.HelpMarker(Loc.T("Where the game data contains information about sequential status effect stacks you can select the desired number here. Not all status effects that have stacks follow the same logic due to inconsistencies so the icon you're looking for may be elsewhere."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 var maxStacks = 1;
@@ -186,7 +186,7 @@ public static class TabMoodles
                 ImGui.TableNextColumn();
                 var cpx = ImGui.GetCursorPosX();
                 ImGuiEx.RightFloat("DescCharLimit", () => ImGuiEx.TextV(ImGuiColors.DalamudGrey2, $"{Selected.Description.Length}/500"), out _, ImGui.GetContentRegionAvail().X + ImGui.GetCursorPosX() + ImGui.GetStyle().CellPadding.X);
-                ImGuiEx.TextV($"Description:");
+                ImGuiEx.TextV(Loc.T("Description:"));
                 Formatting();
                 {
                     Utils.ParseBBSeString(Selected.Description, out var error);
@@ -206,10 +206,10 @@ public static class TabMoodles
 
                 // Category Field
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Category:");
+                ImGuiEx.TextV(Loc.T("Category:"));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
-                if (ImGuiEx.EnumRadio(ref Selected.Type, true))
+                if (ImGuiEx.EnumRadio(ref Selected.Type, true, names: UICommon.StatusTypeNames()))
                 {
                     P.IPCProcessor.StatusModified(Selected.GUID);
                 }
@@ -217,13 +217,13 @@ public static class TabMoodles
                 // Duration Field
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Duration:");
+                ImGuiEx.TextV(Loc.T("Duration:"));
                 if (Selected.TotalDurationSeconds < 1 && !Selected.NoExpire)
                 {
-                    ImGuiEx.HelpMarker("Duration must be at least 1 second", EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
+                    ImGuiEx.HelpMarker(Loc.T("Duration must be at least 1 second"), EColor.RedBright, FontAwesomeIcon.ExclamationTriangle.ToIconString());
                 }
                 ImGui.TableNextColumn();
-                if (Utils.DurationSelector("Permanent", ref Selected.NoExpire, ref Selected.Days, ref Selected.Hours, ref Selected.Minutes, ref Selected.Seconds))
+                if (Utils.DurationSelector(Loc.T("Permanent"), ref Selected.NoExpire, ref Selected.Days, ref Selected.Hours, ref Selected.Minutes, ref Selected.Seconds))
                 {
                     P.IPCProcessor.StatusModified(Selected.GUID);
                 }
@@ -231,8 +231,8 @@ public static class TabMoodles
                 // Sticky Field
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Sticky:");
-                ImGuiEx.HelpMarker("When manually applied outside the scope of an automation preset, this Moodle will not be removed or overridden unless you right-click it off.");
+                ImGuiEx.TextV(Loc.T("Sticky:"));
+                ImGuiEx.HelpMarker(Loc.T("When manually applied outside the scope of an automation preset, this Moodle will not be removed or overridden unless you right-click it off."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 if (ImGui.Checkbox($"##sticky", ref Selected.AsPermanent))
@@ -246,8 +246,8 @@ public static class TabMoodles
                     ImGui.TableNextRow();
 
                     ImGui.TableNextColumn();
-                    ImGuiEx.TextV($"Imply Dispellable:");
-                    ImGuiEx.HelpMarker("Applies the dispellable indicator to this Moodle implying it can be removed via the use of Esuna. Only available for icons representing negative status effects.");
+                    ImGuiEx.TextV(Loc.T("Imply Dispellable:"));
+                    ImGuiEx.HelpMarker(Loc.T("Applies the dispellable indicator to this Moodle implying it can be removed via the use of Esuna. Only available for icons representing negative status effects."));
                     ImGui.TableNextColumn();
                     ImGuiEx.SetNextItemFullWidth();
                     if (ImGui.Checkbox("##dispel", ref Selected.Dispelable))
@@ -260,8 +260,8 @@ public static class TabMoodles
                 if (maxStacks > 1)
                 {
                     ImGui.TableNextColumn();
-                    ImGuiEx.TextV($"Increasing Stacks:");
-                    ImGuiEx.HelpMarker("Applying a Moodle already active will increase its stack count.\nYou can set how many stacks increase on reapplication.");
+                    ImGuiEx.TextV(Loc.T("Increasing Stacks:"));
+                    ImGuiEx.HelpMarker(Loc.T("Applying a Moodle already active will increase its stack count.\nYou can set how many stacks increase on reapplication."));
 
                     ImGui.TableNextColumn();
                     ImGuiEx.SetNextItemFullWidth();
@@ -275,7 +275,7 @@ public static class TabMoodles
                         // display the slider for the stack count.
                         ImGui.SameLine();
                         ImGui.SetNextItemWidth(30);
-                        ImGui.DragInt("Increased Stack Count", ref Selected.StacksIncOnReapply, 0.1f, 0, maxStacks);
+                        ImGui.DragInt(Loc.T("Increased Stack Count"), ref Selected.StacksIncOnReapply, 0.1f, 0, maxStacks);
                         if (ImGui.IsItemDeactivatedAfterEdit())
                         {
                             P.IPCProcessor.StatusModified(Selected.GUID);
@@ -285,13 +285,13 @@ public static class TabMoodles
                 ImGui.TableNextRow();
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Apply on Dispell:");
-                ImGuiEx.HelpMarker("The selected Moodle gets applied automatically upon ANY dispell of the current Moodle.");
+                ImGuiEx.TextV(Loc.T("Apply on Dispell:"));
+                ImGuiEx.HelpMarker(Loc.T("The selected Moodle gets applied automatically upon ANY dispell of the current Moodle."));
 
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
 
-                string information = "Apply Moodle On Dispell...";
+                string information = Loc.T("Apply Moodle On Dispell...");
 
                 if (C.SavedStatuses.Where(v => v.GUID == Selected.StatusOnDispell).TryGetFirst(out MyStatus myStat))
                 {
@@ -301,9 +301,9 @@ public static class TabMoodles
                 if (ImGui.BeginCombo("##addnew", information, ImGuiComboFlags.HeightLargest))
                 {
                     ImGuiEx.SetNextItemFullWidth();
-                    ImGui.InputTextWithHint("##search", "Filter", ref Filter, 50);
+                    ImGui.InputTextWithHint("##search", Loc.T("Filter"), ref Filter, 50);
 
-                    if (ImGui.Selectable($"Clear", false, ImGuiSelectableFlags.None))
+                    if (ImGui.Selectable(Loc.T("Clear"), false, ImGuiSelectableFlags.None))
                     {
                         Selected.StatusOnDispell = Guid.Empty;
                         P.IPCProcessor.StatusModified(Selected.GUID);
@@ -344,7 +344,7 @@ public static class TabMoodles
                     ImGui.BeginDisabled(maxStacks <= 1);
                     ImGui.TableNextRow();
                     ImGui.TableNextColumn();
-                    ImGuiEx.TextV($"Transfer Stacks On Dispell:");
+                    ImGuiEx.TextV(Loc.T("Transfer Stacks On Dispell:"));
                     ImGui.TableNextColumn();
                     if (ImGui.Checkbox("##TransferStacksOnDispell", ref Selected.TransferStacksOnDispell))
                     {
@@ -355,19 +355,19 @@ public static class TabMoodles
 
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Applicant:");
-                ImGuiEx.HelpMarker("Indicates who applied the Moodle. Changes the colour of the duration counter to be green if the character name and world resolve to yourself.");
+                ImGuiEx.TextV(Loc.T("Applicant:"));
+                ImGuiEx.HelpMarker(Loc.T("Indicates who applied the Moodle. Changes the colour of the duration counter to be green if the character name and world resolve to yourself."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
-                ImGui.InputTextWithHint("##applier", "Player Name@World", ref Selected.Applier, 150, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
+                ImGui.InputTextWithHint("##applier", Loc.T("Player Name@World"), ref Selected.Applier, 150, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
                 if (ImGui.IsItemDeactivatedAfterEdit())
                 {
                     P.IPCProcessor.StatusModified(Selected.GUID);
                 }
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"ID:");
-                ImGuiEx.HelpMarker("Used in commands to apply moodle.");
+                ImGuiEx.TextV(Loc.T("ID:"));
+                ImGuiEx.HelpMarker(Loc.T("Used in commands to apply moodle."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 ImGui.InputText($"##id-text", Encoding.UTF8.GetBytes(Selected.ID), ImGuiInputTextFlags.ReadOnly);
@@ -385,7 +385,7 @@ public static class TabMoodles
     public static void Formatting()
     {
         //ImGui.SetWindowFontScale(0.75f);
-        ImGuiEx.HelpMarker($"This field supports formatting tags.\n[color=red]...[/color], [color=5]...[/color] - colored text.\n[glow=blue]...[/glow], [glow=7]...[/glow] - glowing text outline\nThe following colors are available:\n{Enum.GetValues<ECommons.ChatMethods.UIColor>().Select(x => x.ToString()).Where(x => !x.StartsWith("_")).Print()}\nFor extra color, look up numeric value with \"/xldata uicolor\" command\n[i]...[/i] - italic text", ImGuiColors.DalamudWhite, FontAwesomeIcon.Code.ToIconString());
+        ImGuiEx.HelpMarker(Loc.F("This field supports formatting tags.\n[color=red]...[/color], [color=5]...[/color] - colored text.\n[glow=blue]...[/glow], [glow=7]...[/glow] - glowing text outline\nThe following colors are available:\n{0}\nFor extra color, look up numeric value with \"/xldata uicolor\" command\n[i]...[/i] - italic text", Enum.GetValues<ECommons.ChatMethods.UIColor>().Select(x => x.ToString()).Where(x => !x.StartsWith("_")).Print()), ImGuiColors.DalamudWhite, FontAwesomeIcon.Code.ToIconString());
         //ImGui.SetWindowFontScale(1f);
     }
 }

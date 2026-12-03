@@ -15,7 +15,7 @@ public static unsafe class TabFuckup
 
     public static void Draw()
     {
-        if (ImGui.BeginCombo("Select status manager", $"{Owner}"))
+        if (ImGui.BeginCombo(Loc.T("Select status manager"), $"{Owner}"))
         {
             foreach (var x in C.StatusManagers)
             {
@@ -27,18 +27,18 @@ public static unsafe class TabFuckup
             ImGui.EndCombo();
         }
 
-        if (ImGui.Button("Self"))
+        if (ImGui.Button(Loc.T("Self")))
         {
             Owner = Player.NameWithWorld;
         }
         ImGui.SameLine();
-        if (ImGui.Button("Target") && Svc.Targets.Target is IPlayerCharacter pct)
+        if (ImGui.Button(Loc.T("Target")) && Svc.Targets.Target is IPlayerCharacter pct)
         {
             Owner = pct.GetNameWithWorld();
         }
         ImGui.SameLine();
         ImGui.SetNextItemWidth(200f);
-        if (ImGui.BeginCombo("##Players around", "Players around"))
+        if (ImGui.BeginCombo("##Players around", Loc.T("Players around")))
         {
             foreach (var x in Svc.Objects)
             {
@@ -51,7 +51,7 @@ public static unsafe class TabFuckup
         }
         ImGui.SameLine();
         ImGui.SetNextItemWidth(200f);
-        if (ImGui.BeginCombo("##party", "Party"))
+        if (ImGui.BeginCombo("##party", Loc.T("Party")))
         {
             foreach (var x in Svc.Party)
             {
@@ -63,13 +63,13 @@ public static unsafe class TabFuckup
             ImGui.EndCombo();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Clear all managers"))
+        if (ImGui.Button(Loc.T("Clear all managers")))
         {
             C.StatusManagers.Clear();
         }
         if (C.StatusManagers.TryGetValue(Owner, out var manager))
         {
-            if (ImGui.CollapsingHeader("Add##collap"))
+            if (ImGui.CollapsingHeader(Loc.T("Add##collap")))
             {
                 var iconArray = new List<uint>();
                 foreach (var x in Svc.Data.GetExcelSheet<Status>())
@@ -86,7 +86,7 @@ public static unsafe class TabFuckup
                     }
                 }
                 ImGui.SetNextItemWidth(100f);
-                if (ImGui.BeginCombo("##sel", $"Icon: {Status.IconID}", ImGuiComboFlags.HeightLargest))
+                if (ImGui.BeginCombo("##sel", Loc.F("Icon: {0}", Status.IconID), ImGuiComboFlags.HeightLargest))
                 {
                     var cnt = 0;
                     foreach (var x in iconArray)
@@ -110,19 +110,19 @@ public static unsafe class TabFuckup
                 ImGui.SetNextItemWidth(100f);
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(100f);
-                ImGui.InputText("Name", ref Status.Title, 50);
+                ImGui.InputText(Loc.T("Name"), ref Status.Title, 50);
                 ImGui.SameLine();
-                ImGuiEx.InputTextMultilineExpanding("Description", ref Status.Description, 500, 1, 10, 100);
+                ImGuiEx.InputTextMultilineExpanding(Loc.T("Description"), ref Status.Description, 500, 1, 10, 100);
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(100f);
-                ImGui.InputInt("Duration, s", ref Duration);
+                ImGui.InputInt(Loc.T("Duration, s"), ref Duration);
                 ImGui.SetNextItemWidth(100f);
-                ImGui.InputText("Applier", ref Status.Applier, 50);
+                ImGui.InputText(Loc.T("Applier"), ref Status.Applier, 50);
                 ImGui.SameLine();
-                if (ImGui.Button("Me")) Status.Applier = Player.NameWithWorld;
+                if (ImGui.Button(Loc.T("Me"))) Status.Applier = Player.NameWithWorld;
                 ImGui.SameLine();
-                ImGuiEx.EnumCombo("Type", ref Status.Type);
-                if (ImGui.Button("Add"))
+                ImGuiEx.EnumCombo(Loc.T("Type"), ref Status.Type, UICommon.StatusTypeNames());
+                if (ImGui.Button(Loc.T("Add")))
                 {
                     Status.GUID = Guid.NewGuid();
                     Status.ExpiresAt = Utils.Time + Duration * 1000;
@@ -130,7 +130,7 @@ public static unsafe class TabFuckup
                     manager.AddOrUpdate(Status.JSONClone(), UpdateSource.StatusTuple);
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Randomize and add"))
+                if (ImGui.Button(Loc.T("Randomize and add")))
                 {
                     Status.GUID = Guid.NewGuid();
                     Status.Title = $"Random status {Random.Shared.Next()}";
@@ -144,9 +144,9 @@ public static unsafe class TabFuckup
                 }
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(100f);
-                ImGui.InputInt($"Random buffs", ref Cnt);
+                ImGui.InputInt(Loc.T("Random buffs"), ref Cnt);
                 ImGui.SameLine();
-                if (ImGui.Button("add"))
+                if (ImGui.Button(Loc.T("add")))
                 {
                     for (var i = 0; i < Cnt; i++)
                     {
@@ -166,12 +166,12 @@ public static unsafe class TabFuckup
                     }
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Copy bin"))
+                if (ImGui.Button(Loc.T("Copy bin")))
                 {
                     Copy(manager.BinarySerialize().ToHexString());
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Apply bin") && TryParseByteArray(Paste(), out var a))
+                if (ImGui.Button(Loc.T("Apply bin")) && TryParseByteArray(Paste(), out var a))
                 {
                     manager.Apply(a, UpdateSource.DataString);
                 }
@@ -187,34 +187,34 @@ public static unsafe class TabFuckup
                         ImGui.Image(icon.Handle, new Vector2(24, 32) * 0.75f);
                     }
                 }));
-                entries.Add(new("Name", delegate
+                entries.Add(new(Loc.T("Name"), delegate
                 {
                     ImGuiEx.SetNextItemFullWidth();
                     ImGui.InputText($"##Name{x.ID}", ref x.Title, 50);
                 }));
-                entries.Add(new("Description", delegate
+                entries.Add(new(Loc.T("Description"), delegate
                 {
                     ImGuiEx.InputTextMultilineExpanding($"##Description{x.ID}", ref x.Description, 150, 1, 10);
                 }));
-                entries.Add(new("Applier", delegate
+                entries.Add(new(Loc.T("Applier"), delegate
                 {
                     ImGuiEx.SetNextItemFullWidth();
                     ImGui.InputText($"##Applier{x.ID}", ref x.Applier, 50);
                     if (ImGui.IsItemClicked(ImGuiMouseButton.Right)) x.Applier = Player.NameWithWorld;
                 }));
-                entries.Add(new("Expires", delegate
+                entries.Add(new(Loc.T("Expires"), delegate
                 {
                     ImGuiEx.SetNextItemFullWidth();
                     ImGuiEx.InputLong($"##Expires{x.ID}", ref x.ExpiresAt);
                     if (ImGui.IsItemClicked(ImGuiMouseButton.Right)) x.ExpiresAt = long.MaxValue;
                 }));
-                entries.Add(new("Type", false, delegate
+                entries.Add(new(Loc.T("Type"), false, delegate
                 {
-                    ImGuiEx.EnumCombo($"Type##{x.ID}", ref x.Type);
+                    ImGuiEx.EnumCombo(Loc.F("Type##{0}", x.ID), ref x.Type, UICommon.StatusTypeNames());
                 }));
-                entries.Add(new("Dispelable", false, delegate
+                entries.Add(new(Loc.T("Dispelable"), false, delegate
                 {
-                    ImGui.Checkbox($"Dispel##{x.ID}", ref x.Dispelable);
+                    ImGui.Checkbox(Loc.F("Dispel##{0}", x.ID), ref x.Dispelable);
                 }));
                 entries.Add(new("AddShown", false, delegate
                 {
@@ -226,7 +226,7 @@ public static unsafe class TabFuckup
                 }));
                 entries.Add(new("Ctrl", false, delegate
                 {
-                    if (ImGui.Button($"Del##{x.ID}"))
+                    if (ImGui.Button(Loc.F("Del##{0}", x.ID)))
                     {
                         x.ExpiresAt = 0;
                     }
@@ -236,7 +236,7 @@ public static unsafe class TabFuckup
         }
         else
         {
-            if (ImGui.Button("Add Manager"))
+            if (ImGui.Button(Loc.T("Add Manager")))
             {
                 MyStatusManager statusManager = new MyStatusManager();
 
@@ -248,7 +248,7 @@ public static unsafe class TabFuckup
         {
             if (sm != null)
             {
-                if (ImGui.Button("Remove Status Manager"))
+                if (ImGui.Button(Loc.T("Remove Status Manager")))
                 {
                     C.StatusManagers.Remove(Owner);
                 }

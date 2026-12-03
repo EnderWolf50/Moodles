@@ -27,7 +27,7 @@ public static class TabAutomation
 
     private static void DrawHeader()
     {
-        HeaderDrawer.Draw(Selected == null ? "" : (Selected.Name.Censor($"Automation set {C.AutomationProfiles.IndexOf(Selected) + 1}")), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
+        HeaderDrawer.Draw(Selected == null ? "" : (Selected.Name.Censor(Loc.F("Automation set {0}", C.AutomationProfiles.IndexOf(Selected) + 1))), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
     }
 
     private static void DrawSelected()
@@ -36,14 +36,14 @@ public static class TabAutomation
         if(!child || Selected == null)
             return;
 
-        if(ImGui.Checkbox("Enabled", ref Selected.Enabled))
+        if(ImGui.Checkbox(Loc.T("Enabled"), ref Selected.Enabled))
         {
             if(Selected.Enabled) P.ApplyAutomation(true);
         }
         ImGui.SameLine();
-        ImGui.Checkbox("Show Editing", ref Editing);
+        ImGui.Checkbox(Loc.T("Show Editing"), ref Editing);
         ImGui.SameLine();
-        if(ImGui.Button("Reapply Automation"))
+        if(ImGui.Button(Loc.T("Reapply Automation")))
         {
             P.ApplyAutomation(true);
         }
@@ -53,12 +53,12 @@ public static class TabAutomation
         if(Editing)
         {
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 150);
-            ImGui.InputText($"Rename Set", ref Selected.Name, 100, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
+            ImGui.InputText(Loc.T("Rename Set"), ref Selected.Name, 100, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
 
             ImGui.SetNextItemWidth(120);
-            if(ImGui.BeginCombo($"##world", Selected.World == 0 ? "Any world" : ExcelWorldHelper.GetName(Selected.World)))
+            if(ImGui.BeginCombo($"##world", Selected.World == 0 ? Loc.T("Any world") : ExcelWorldHelper.GetName(Selected.World)))
             {
-                if(ImGui.Selectable("Any world")) Selected.World = 0;
+                if(ImGui.Selectable(Loc.T("Any world"))) Selected.World = 0;
                 foreach(var x in ExcelWorldHelper.GetPublicWorlds(null).OrderBy(z => z.Name.ToString()))
                 {
                     if(ImGui.Selectable(x.Name.ToString())) Selected.World = x.RowId;
@@ -67,14 +67,14 @@ public static class TabAutomation
             }
             ImGui.SameLine();
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 150);
-            ImGui.InputTextWithHint("##cname", "Character name", ref Selected.Character, 50, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
+            ImGui.InputTextWithHint("##cname", Loc.T("Character name"), ref Selected.Character, 50, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
 
             var buttonSize = new Vector2((ImGui.GetContentRegionAvail().X - 150) / 2 - ImGui.GetStyle().ItemSpacing.X / 2, ImGuiHelpers.GetButtonSize(" ").Y);
 
             {
                 var dis = !Player.Available;
                 if(dis) ImGui.BeginDisabled();
-                if(ImGui.Button("Set to Character", buttonSize))
+                if(ImGui.Button(Loc.T("Set to Character"), buttonSize))
                 {
                     Selected.World = Player.Object.HomeWorld.RowId;
                     Selected.Character = Player.Name;
@@ -85,7 +85,7 @@ public static class TabAutomation
             {
                 var dis = Svc.Targets.Target is not IPlayerCharacter;
                 if(dis) ImGui.BeginDisabled();
-                if(ImGui.Button("Set to Target", buttonSize))
+                if(ImGui.Button(Loc.T("Set to Target"), buttonSize))
                 {
                     Selected.World = ((IPlayerCharacter)Svc.Targets.Target).HomeWorld.RowId;
                     Selected.Character = ((IPlayerCharacter)Svc.Targets.Target).Name.ToString();
@@ -101,7 +101,7 @@ public static class TabAutomation
         {
             ImGui.TableSetupColumn("##del");
             ImGui.TableSetupColumn("##num");
-            ImGui.TableSetupColumn("Preset / Job Restriction", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(Loc.T("Preset / Job Restriction"), ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableHeadersRow();
 
 
@@ -125,7 +125,7 @@ public static class TabAutomation
                 ImGui.Selectable($"#{i + 1}");
                 if(ImGui.BeginDragDropSource())
                 {
-                    ImGuiEx.Text($"Moving Rule {i + 1}...");
+                    ImGuiEx.Text(Loc.F("Moving Rule {0}...", i + 1));
                     ImGuiDragDrop.SetDragDropPayload("ReorderAutomation", i);
                     ImGui.EndDragDropSource();
                 }
@@ -152,10 +152,10 @@ public static class TabAutomation
 
                 ImGuiEx.SetNextItemFullWidth();
                 DrawPresetSelector(combo);
-                ImGuiEx.TextV($"Jobs:");
+                ImGuiEx.TextV(Loc.T("Jobs:"));
                 ImGui.SameLine();
                 ImGuiEx.SetNextItemFullWidth();
-                ImGuiEx.JobSelector("##job", combo.Jobs, [ImGuiEx.JobSelectorOption.IncludeBase], maxPreviewJobs: 6, noJobSelectedPreview: "Any job");
+                ImGuiEx.JobSelector("##job", combo.Jobs, [ImGuiEx.JobSelectorOption.IncludeBase], maxPreviewJobs: 6, noJobSelectedPreview: Loc.T("Any job"));
                 ImGui.PopID();
             }
 
@@ -163,7 +163,7 @@ public static class TabAutomation
             ImGui.TableNextColumn();
 
             ImGui.TableNextColumn();
-            ImGuiEx.TextV("New");
+            ImGuiEx.TextV(Loc.T("New"));
             ImGui.TableNextColumn();
             DrawNewSelector();
 
@@ -182,10 +182,10 @@ public static class TabAutomation
     private static void DrawPresetSelector(AutomationCombo combo)
     {
         var exists = P.OtterGuiHandler.PresetFileSystem.TryGetPathByID(combo.Preset, out var spath);
-        if(ImGui.BeginCombo("##addnew", spath ?? "Select preset"))
+        if(ImGui.BeginCombo("##addnew", spath ?? Loc.T("Select preset")))
         {
             ImGuiEx.SetNextItemFullWidth();
-            ImGui.InputTextWithHint("##search", "Filter", ref Filter, 50);
+            ImGui.InputTextWithHint("##search", Loc.T("Filter"), ref Filter, 50);
             foreach(var x in C.SavedPresets)
             {
                 if(P.OtterGuiHandler.PresetFileSystem.TryGetPathByID(x.GUID, out var path))
@@ -216,10 +216,10 @@ public static class TabAutomation
 
     private static void DrawNewSelector()
     {
-        if(ImGui.BeginCombo("##addnew", "Select Preset Here..."))
+        if(ImGui.BeginCombo("##addnew", Loc.T("Select Preset Here...")))
         {
             ImGuiEx.SetNextItemFullWidth();
-            ImGui.InputTextWithHint("##search", "Filter", ref Filter, 50);
+            ImGui.InputTextWithHint("##search", Loc.T("Filter"), ref Filter, 50);
             foreach(var x in C.SavedPresets)
             {
                 if(P.OtterGuiHandler.PresetFileSystem.TryGetPathByID(x.GUID, out var path))

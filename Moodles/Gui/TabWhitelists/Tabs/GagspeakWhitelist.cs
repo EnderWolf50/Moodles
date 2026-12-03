@@ -17,7 +17,7 @@ internal class GagspeakWhitelist : PluginWhitelist
 
     protected override void DrawHeader()
     {
-        if(Selected == null) HeaderDrawer.Draw("GagSpeak Visible Pair Settings", 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
+        if(Selected == null) HeaderDrawer.Draw(Loc.T("GagSpeak Visible Pair Settings"), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
     }
 
     protected override void Draw()
@@ -33,12 +33,12 @@ internal class GagspeakWhitelist : PluginWhitelist
             using(var child = ImRaii.Child("##DefaultBox", -Vector2.One, true))
             {
                 if(!child) return;
-                ImGuiEx.Text($"No GagSpeak Pairs are visible to view the permissions of. Select one to view permissions!");
+                ImGuiEx.Text(Loc.T("No GagSpeak Pairs are visible to view the permissions of. Select one to view permissions!"));
             }
         }
         else
         {
-            HeaderDrawer.Draw("Your Permissions for " + Selected.PlayerName.Censor($"Whitelist entry {C.WhitelistGSpeak.IndexOf(Selected) + 1}"), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
+            HeaderDrawer.Draw(Loc.F("Your Permissions for {0}", Selected.PlayerName.Censor(Loc.F("Whitelist entry {0}", C.WhitelistGSpeak.IndexOf(Selected) + 1))), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
             using(var child = ImRaii.Child("##Panel", new(ImGui.GetContentRegionAvail().X - 1f, ImGui.GetContentRegionAvail().Y / 2 - ImGui.GetFrameHeight()), true))
             {
                 if(!child) return;
@@ -46,7 +46,7 @@ internal class GagspeakWhitelist : PluginWhitelist
                 DrawTableForPermissions(Selected.ClientPermsForPair, "ClientPermsForPair");
             }
 
-            HeaderDrawer.Draw("Permissions " + Selected.PlayerName.Censor($"Whitelist entry {C.WhitelistGSpeak.IndexOf(Selected) + 1}") + " set for You", 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
+            HeaderDrawer.Draw(Loc.F("Permissions {0} set for You", Selected.PlayerName.Censor(Loc.F("Whitelist entry {0}", C.WhitelistGSpeak.IndexOf(Selected) + 1))), 0, ImGui.GetColorU32(ImGuiCol.FrameBg), 0, HeaderDrawer.Button.IncognitoButton(C.Censor, v => C.Censor = v));
             using(var child2 = ImRaii.Child("##Panel2", -Vector2.One, true))
             {
                 if(!child2) return;
@@ -64,20 +64,20 @@ internal class GagspeakWhitelist : PluginWhitelist
 
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGuiEx.TextV($"Allowed Status Types:");
+            ImGuiEx.TextV(Loc.T("Allowed Status Types:"));
             ImGui.TableNextColumn();
 
             ImGui.BeginDisabled();
-            ImGui.Checkbox("Positive##postive" + id, ref whitelistPermissionSet.AllowPositive);
+            ImGui.Checkbox(Loc.T("Positive##postive") + id, ref whitelistPermissionSet.AllowPositive);
             ImGui.SameLine();
-            ImGui.Checkbox("Negative##negative" + id, ref whitelistPermissionSet.AllowNegative);
+            ImGui.Checkbox(Loc.T("Negative##negative") + id, ref whitelistPermissionSet.AllowNegative);
             ImGui.SameLine();
-            ImGui.Checkbox("Special##special" + id, ref whitelistPermissionSet.AllowSpecial);
+            ImGui.Checkbox(Loc.T("Special##special") + id, ref whitelistPermissionSet.AllowSpecial);
             ImGui.EndDisabled();
 
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGuiEx.TextV($"Maximum Duration:");
+            ImGuiEx.TextV(Loc.T("Maximum Duration:"));
             ImGui.TableNextColumn();
 
             ImGui.BeginDisabled();
@@ -85,25 +85,25 @@ internal class GagspeakWhitelist : PluginWhitelist
             var hours = whitelistPermissionSet.MaxDuration.Hours;
             var minutes = whitelistPermissionSet.MaxDuration.Minutes;
             var seconds = whitelistPermissionSet.MaxDuration.Seconds;
-            Utils.DurationSelector("Any Duration", ref whitelistPermissionSet.AllowPermanent, ref days, ref hours, ref minutes, ref seconds);
+            Utils.DurationSelector(Loc.T("Any Duration"), ref whitelistPermissionSet.AllowPermanent, ref days, ref hours, ref minutes, ref seconds);
             ImGui.EndDisabled();
 
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGuiEx.TextV($"Apply Direction:");
+            ImGuiEx.TextV(Loc.T("Apply Direction:"));
             ImGui.TableNextColumn();
 
             ImGui.BeginDisabled();
-            ImGui.Checkbox("Can Apply Our Moodles##" + id, ref whitelistPermissionSet.AllowApplyingOwnMoodles);
-            ImGui.Checkbox("Can Apply Their Moodles##" + id, ref whitelistPermissionSet.AllowApplyingPairsMoodles);
+            ImGui.Checkbox(Loc.T("Can Apply Our Moodles##") + id, ref whitelistPermissionSet.AllowApplyingOwnMoodles);
+            ImGui.Checkbox(Loc.T("Can Apply Their Moodles##") + id, ref whitelistPermissionSet.AllowApplyingPairsMoodles);
             ImGui.EndDisabled();
 
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGuiEx.TextV($"Status Removal:");
+            ImGuiEx.TextV(Loc.T("Status Removal:"));
             ImGui.TableNextColumn();
             ImGui.BeginDisabled();
-            ImGui.Checkbox("Can Remove Moodles##" + id, ref whitelistPermissionSet.AllowRemoval);
+            ImGui.Checkbox(Loc.T("Can Remove Moodles##") + id, ref whitelistPermissionSet.AllowRemoval);
             ImGui.EndDisabled();
             ImGui.EndTable();
         }

@@ -1,0 +1,708 @@
+id	file	line	state	priority	en	terms	zh	note
+2fc87a9932	Moodles/Commands/MoodleCommandProcessor.cs	12	internal-id	-	[custom]			
+b3c9fb93c5	Moodles/Commands/MoodleCommandProcessor.cs	19	preserve	-	 			
+6bb1c62133	Moodles/Commands/MoodleCommandProcessor.cs	39	parser	-	"("".+?"")"			
+ef8c8132cf	Moodles/Commands/MoodleCommandProcessor.cs	42	parser	-	""""			
+b7b4b9dd5b	Moodles/Commands/MoodleCommandProcessor.cs	42	parser	-				
+d1893fc9c1	Moodles/Commands/MoodleCommandProcessor.cs	64	translate	P0	'{0}' is invalid syntax. Use: apply|remove|toggle|help		'{0}' 語法無效。請使用：apply|remove|toggle|help	chat feedback of /moodle (Svc.Chat.PrintError)
+fc241d2dfa	Moodles/Commands/MoodleCommandProcessor.cs	76	translate	P0	"'{0}' is invalid syntax. Use: self|target|""Firstname Lastname""|""Firstname Lastname@world"""	!World=伺服器#glossary	"'{0}' 語法無效。請使用：self|target|""Firstname Lastname""|""Firstname Lastname@world"""	chat feedback of /moodle (Svc.Chat.PrintError); command token inside the message stays English: rejected term
+44db102d3f	Moodles/Commands/MoodleCommandProcessor.cs	87	translate	P0	'{0}' is invalid syntax. Use: moodle|preset|automation	!automation=自動化#glossary	'{0}' 語法無效。請使用：moodle|preset|automation	chat feedback of /moodle (Svc.Chat.PrintError); command token inside the message stays English: rejected term
+0c091ca839	Moodles/Commands/MoodleCommandProcessor.cs	94	translate	P0	"'{0}' is invalid syntax. Use: ""GUID""|""ELEMENT NAME""|""automationName""|all"		"'{0}' 語法無效。請使用：""GUID""|""ELEMENT NAME""|""automationName""|all"	chat feedback of /moodle (Svc.Chat.PrintError)
+4dfe876d89	Moodles/Commands/MoodleCommandProcessor.cs	199	translate	P0	GUID is an invalid parameter type for automation.	automation=自動化#glossary	GUID 不是自動化的有效參數類型。	chat feedback of /moodle (Svc.Chat.PrintError)
+ae602d5b02	Moodles/Commands/MoodleCommandProcessor.cs	218	translate	P0	No target selected.		未選取目標。	chat feedback of /moodle (Svc.Chat.PrintError)
+1a2ee5fe0e	Moodles/Commands/MoodleCommandProcessor.cs	222	translate	P0	Target is not a valid player.		目標不是有效的玩家。	chat feedback of /moodle (Svc.Chat.PrintError)
+54c5e37db9	Moodles/Commands/MoodleCommandProcessor.cs	233	translate	P0	An error occured whilst obtaining the selected target.		取得所選目標時發生錯誤。	chat feedback of /moodle (Svc.Chat.PrintError)
+ab4f8bc2d4	Moodles/Commands/MoodleCommandProcessor.cs	252	translate	P0	Automation with the name '{0}' does not exist.	automation=自動化#glossary	名稱為 '{0}' 的自動化不存在。	chat feedback of /moodle (Svc.Chat.PrintError)
+40b4abce6a	Moodles/Commands/MoodleCommandProcessor.cs	297	translate	P0	Moodles Help: \n		Moodles 說明：\n	
+864604c66a	Moodles/Commands/MoodleCommandProcessor.cs	298	preserve	-	\n			
+5d014d49e1	Moodles/Commands/MoodleCommandProcessor.cs	299	translate	P0	A Moodles command is build as followed:\n		Moodles 指令的組成如下：\n	
+f62b120e5e	Moodles/Commands/MoodleCommandProcessor.cs	300	preserve	-	    /moodle [action] [target selector] [element type] [element name]\n			command syntax and argument tokens stay English
+91af356b83	Moodles/Commands/MoodleCommandProcessor.cs	301	preserve	-	\n			
+b2cdd730f6	Moodles/Commands/MoodleCommandProcessor.cs	302	translate	P0	"Example command: /moodle apply self moodle ""moodlename""\n"		"範例指令：/moodle apply self moodle ""moodlename""\n"	
+5140ef734d	Moodles/Commands/MoodleCommandProcessor.cs	303	translate	P0	"Or: /moodle toggle ""Firstname Lastname@Homeworldname"" automation ""automationname""\n"	!automation=自動化#glossary	"或：/moodle toggle ""Firstname Lastname@Homeworldname"" automation ""automationname""\n"	
+bedf34780b	Moodles/Commands/MoodleCommandProcessor.cs	304	preserve	-	\n			
+0335045c85	Moodles/Commands/MoodleCommandProcessor.cs	305	preserve	-	[action]\n			command syntax and argument tokens stay English
+7cc8b29f9b	Moodles/Commands/MoodleCommandProcessor.cs	306	preserve	-	    apply\n			command syntax and argument tokens stay English
+8118bf8ee6	Moodles/Commands/MoodleCommandProcessor.cs	307	translate	P0	        Applies the specified element to the specified target selector.\n		        將指定的元素套用到指定的目標選擇器。\n	
+e776a2b264	Moodles/Commands/MoodleCommandProcessor.cs	308	preserve	-	    remove\n			command syntax and argument tokens stay English
+01255836fc	Moodles/Commands/MoodleCommandProcessor.cs	309	translate	P0	        Removes the specified element to the specified target selector.\n		        將指定的元素從指定的目標選擇器移除。\n	
+a138a56340	Moodles/Commands/MoodleCommandProcessor.cs	310	preserve	-	    toggle\n			command syntax and argument tokens stay English
+c1695c58b7	Moodles/Commands/MoodleCommandProcessor.cs	311	translate	P0	        Toggles the specified element to the specified target selector.\n		        對指定的目標選擇器切換指定的元素。\n	
+35e5502368	Moodles/Commands/MoodleCommandProcessor.cs	312	preserve	-	\n			
+85541f7595	Moodles/Commands/MoodleCommandProcessor.cs	313	preserve	-	[target selector]\n			command syntax and argument tokens stay English
+d1010e71fa	Moodles/Commands/MoodleCommandProcessor.cs	314	preserve	-	    self\n			command syntax and argument tokens stay English
+afa43a4f85	Moodles/Commands/MoodleCommandProcessor.cs	315	translate	P0	        Selects yourself as the designated target.\n		        選擇你自己作為指定目標。\n	
+5a4226396b	Moodles/Commands/MoodleCommandProcessor.cs	316	preserve	-	    target\n			command syntax and argument tokens stay English
+5be5d94c67	Moodles/Commands/MoodleCommandProcessor.cs	317	translate	P0	        Selects your target as the designated target.\n		        選擇你的目標作為指定目標。\n	
+19bea09b0f	Moodles/Commands/MoodleCommandProcessor.cs	318	preserve	-	"    ""Firstname Lastname""\n"			command syntax and argument tokens stay English
+4ea19704f7	Moodles/Commands/MoodleCommandProcessor.cs	319	translate	P0	        Selects your specified character as the designated target.\n		        選擇你指定的角色作為指定目標。\n	
+6b439a80d9	Moodles/Commands/MoodleCommandProcessor.cs	320	preserve	-	"    ""Firstname Lastname@Homeworld""\n"			command syntax and argument tokens stay English
+eb4ee1073d	Moodles/Commands/MoodleCommandProcessor.cs	321	translate	P0	        Selects your specified character with the given homeworld as the designated target.\n		        選擇你指定、且所屬伺服器為給定伺服器的角色作為指定目標。\n	
+365dc8ac6e	Moodles/Commands/MoodleCommandProcessor.cs	322	preserve	-	\n			
+1ed1a33c6b	Moodles/Commands/MoodleCommandProcessor.cs	323	preserve	-	[element type]\n			command syntax and argument tokens stay English
+9931a2f729	Moodles/Commands/MoodleCommandProcessor.cs	324	preserve	-	    moodle\n			command syntax and argument tokens stay English
+898682471a	Moodles/Commands/MoodleCommandProcessor.cs	325	translate	P0	        Specifies that this command applies to Moodles.\n		        指定此指令套用於 Moodle。\n	
+de558f56a0	Moodles/Commands/MoodleCommandProcessor.cs	326	preserve	-	    preset\n			command syntax and argument tokens stay English
+cbe8115be6	Moodles/Commands/MoodleCommandProcessor.cs	327	translate	P0	        Specifies that this command applies to Presets.\n	!Presets=預設解析度#Addon:4028:0;!Presets=預設技能組#Addon:5514:0	        指定此指令套用於預設。\n	
+b4c02f3981	Moodles/Commands/MoodleCommandProcessor.cs	328	preserve	-	    automation\n	automation=自動化#glossary		command syntax and argument tokens stay English
+1c6e6a8c07	Moodles/Commands/MoodleCommandProcessor.cs	329	translate	P0	        Specifies that this command applies to Automation.\n	automation=自動化#glossary	        指定此指令套用於自動化。\n	
+a61f14be74	Moodles/Commands/MoodleCommandProcessor.cs	330	preserve	-	\n			
+e5a1530a93	Moodles/Commands/MoodleCommandProcessor.cs	331	preserve	-	[element name]\n			command syntax and argument tokens stay English
+c7f9e243db	Moodles/Commands/MoodleCommandProcessor.cs	332	preserve	-	"    ""GUID""\n"			command syntax and argument tokens stay English
+6d5d49d356	Moodles/Commands/MoodleCommandProcessor.cs	333	translate	P0	        The GUID of the element you want target.\n		        你要指定之元素的 GUID。\n	
+7825d0e1b2	Moodles/Commands/MoodleCommandProcessor.cs	334	preserve	-	"    ""ELEMENT NAME""\n"			command syntax and argument tokens stay English
+d30821b2ab	Moodles/Commands/MoodleCommandProcessor.cs	335	translate	P0	        The EXACT name of the element you want to target.\n		        你要指定之元素的確切名稱。\n	
+d850cd900c	Moodles/Commands/MoodleCommandProcessor.cs	336	preserve	-	"    ""all""\n"			command syntax and argument tokens stay English
+424a3fb2de	Moodles/Commands/MoodleCommandProcessor.cs	337	translate	P0	        Every element of the selected type.\n		        所選類型的所有元素。\n	
+fcbce69f3d	Moodles/Commands/MoodleCommandProcessor.cs	354	translate	P0	Preset with the name '{0}' could not be found.	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	找不到名稱為 '{0}' 的預設。	chat feedback of /moodle (Svc.Chat.PrintError)
+17ec796bbb	Moodles/Commands/MoodleCommandProcessor.cs	358	translate	P0	Preset with the GUID '{0}' could not be found.	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	找不到 GUID 為 '{0}' 的預設。	chat feedback of /moodle (Svc.Chat.PrintError)
+ab37fe1c3b	Moodles/Commands/MoodleCommandProcessor.cs	399	translate	P0	Moodle with the name '{0}' could not be found.		找不到名稱為 '{0}' 的 Moodle。	chat feedback of /moodle (Svc.Chat.PrintError)
+5066e14298	Moodles/Commands/MoodleCommandProcessor.cs	403	translate	P0	Moodle with the GUID '{0}' could not be found.		找不到 GUID 為 '{0}' 的 Moodle。	chat feedback of /moodle (Svc.Chat.PrintError)
+38dd0af24c	Moodles/Commands/MoodleCommandProcessor.cs	448	translate	P0	No target selected.		未選取目標。	chat feedback of /moodle (Svc.Chat.PrintError)
+72cc444f2b	Moodles/Commands/MoodleCommandProcessor.cs	452	translate	P0	Target is not a valid player.		目標不是有效的玩家。	chat feedback of /moodle (Svc.Chat.PrintError)
+6841086357	Moodles/Commands/MoodleCommandProcessor.cs	496	translate	P0	Specified Target Selector '{0}' could not be found.		找不到指定的目標選擇器 '{0}'。	chat feedback of /moodle (Svc.Chat.PrintError)
+edcdba7233	Moodles/Commands/MoodleCommandProcessor.cs	511	parser	-	apply			
+a8f9ea73b6	Moodles/Commands/MoodleCommandProcessor.cs	512	parser	-	remove			
+cbc45964ad	Moodles/Commands/MoodleCommandProcessor.cs	513	parser	-	toggle			
+888454b254	Moodles/Commands/MoodleCommandProcessor.cs	514	parser	-	help			
+1f6c16f8e0	Moodles/Commands/MoodleCommandProcessor.cs	520	parser	-	self			
+12ee5eb446	Moodles/Commands/MoodleCommandProcessor.cs	521	parser	-	target			
+ce73ac080b	Moodles/Commands/MoodleCommandProcessor.cs	528	parser	-	moodle			
+a270b6a72c	Moodles/Commands/MoodleCommandProcessor.cs	529	parser	-	preset			
+012167a921	Moodles/Commands/MoodleCommandProcessor.cs	530	parser	-	automation			
+2e60d616cd	Moodles/Commands/MoodleCommandProcessor.cs	538	parser	-	all			
+85a5b9b772	Moodles/Commands/MoodleCommandProcessor.cs	558	translate	P0	"Missing arguments. Use ""/moodle help"" for more information."		"缺少參數。請使用 ""/moodle help"" 取得更多資訊。"	chat feedback of /moodle (Svc.Chat.PrintError)
+6f979f44ec	Moodles/Data/AutomationProfile.cs	6	preserve	-				
+47c6673624	Moodles/Data/AutomationProfile.cs	9	preserve	-				
+66894d1eae	Moodles/Data/MyStatus.cs	11	preserve	-				
+05aff7f8f3	Moodles/Data/MyStatus.cs	12	preserve	-				
+2dfd2071a9	Moodles/Data/MyStatus.cs	15	preserve	-				
+9fe20b00b4	Moodles/Data/MyStatus.cs	20	preserve	-				
+2620fc0d36	Moodles/Data/MyStatus.cs	47	translate	P1	Icon is not set		尚未設定圖示	shown next to the title/description fields and in the Could not apply status toast
+7ff487bce1	Moodles/Data/MyStatus.cs	52	translate	P1	Icon is a Pre 7.1 Moodle!		此圖示是 7.1 之前的 Moodle！	shown next to the title/description fields and in the Could not apply status toast
+36d6a64f48	Moodles/Data/MyStatus.cs	57	translate	P1	Title is not set		尚未設定標題	shown next to the title/description fields and in the Could not apply status toast
+5a311353c8	Moodles/Data/MyStatus.cs	62	translate	P1	Duration is not set	!Duration=委託時間#Addon:2334:0	尚未設定持續時間	shown next to the title/description fields and in the Could not apply status toast
+9cac8ab52c	Moodles/Data/MyStatus.cs	69	translate	P1	Syntax error in title: {0}		標題語法錯誤：{0}	shown next to the title/description fields and in the Could not apply status toast
+bc095868c6	Moodles/Data/MyStatus.cs	77	translate	P1	Syntax error in description: {0}		說明語法錯誤：{0}	shown next to the title/description fields and in the Could not apply status toast
+011c681d60	Moodles/Data/Preset.cs	9	preserve	-				
+77aef52f60	Moodles/Data/WhitelistEntryGSpeak.cs	7	preserve	-	Unknown-Player	Player=玩家#Addon:973:0		default player name stored in configuration
+5315bdec92	Moodles/GameGuiProcessors/ArtificialAddonArgs.cs	12	internal-id	-	Addon			
+6c98932ddc	Moodles/GameGuiProcessors/CommonProcessor.cs	26	translate	P1	Clear		清除	wrapped at use: Moodles/Gui/TabMoodles.cs:137 (first entry of the VFX combo; the value stays Clear)
+96c7466acd	Moodles/GameGuiProcessors/CommonProcessor.cs	225	log	-	StatusHitEffect on: {0} / {1}			
+7f427d9afc	Moodles/GameGuiProcessors/CommonProcessor.cs	226	internal-id	-	kill			
+0cb4795321	Moodles/GameGuiProcessors/CommonProcessor.cs	228	preserve	-	dk04ht_canc0h			
+0d232a0715	Moodles/GameGuiProcessors/CommonProcessor.cs	237	log	-	Skipping SHE on {0} / {1}			
+34c7854b70	Moodles/GameGuiProcessors/CommonProcessor.cs	289	internal-id	-	kill			
+0eff9aed3b	Moodles/GameGuiProcessors/CommonProcessor.cs	308	preserve	-				
+7c7de425f3	Moodles/GameGuiProcessors/CommonProcessor.cs	312	preserve	-				
+8035c0a511	Moodles/GameGuiProcessors/CommonProcessor.cs	341	parser	-				
+9dd254c380	Moodles/GameGuiProcessors/CommonProcessor.cs	343	preserve	-	\n{0}			
+36884d57b2	Moodles/GameGuiProcessors/CommonProcessor.cs	361	parser	-	_StatusCustom			
+5f530caa1a	Moodles/GameGuiProcessors/CommonProcessor.cs	361	parser	-	_Status			
+5aa0cc3ef8	Moodles/GameGuiProcessors/CommonProcessor.cs	370	preserve	-	{0}m			
+32d0b69423	Moodles/GameGuiProcessors/CommonProcessor.cs	372	preserve	-	{0}h			
+c29dc219d2	Moodles/GameGuiProcessors/CommonProcessor.cs	374	preserve	-	{0}d			
+274ebd24f4	Moodles/GameGuiProcessors/CommonProcessor.cs	375	preserve	-	>9d			
+d9e650999f	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	47	log	-	FlyPopupTextProcessor Queue is too large! Trimming to {0} closest entities.			
+d6815e92b9	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	49	log	-	  Removed {0} non-player entities			
+a6abd7792f	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	68	log	-	Processing {0} at {1} for {2}...			
+aa8255710f	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	86	log	-	[FlyPopupTextProcessor] Error retrieving data for icon {0}, please report to developer.			
+0c26fdd58e	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	92	log	-	Skipping {0} for {1:X8}, not found...			
+ad9132340d	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	102	preserve	-	_PopUpText			
+6c1a974ea0	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	110	preserve	-	+ 			
+30ea1b48f8	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	110	preserve	-	- 			
+c7c55dd88f	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	127	preserve	-	_FlyText			
+3c941e9e6b	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	135	preserve	-	+ 			
+82d89669e4	Moodles/GameGuiProcessors/FlyPopupTextProcessor.cs	135	preserve	-	- 			
+329aa286da	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	15	preserve	-	_FocusTargetInfo			
+ae78ee191d	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	16	preserve	-	_FocusTargetInfo			
+8693087782	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	17	preserve	-	_FocusTargetInfo			
+b040aa4af7	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	25	preserve	-	_FocusTargetInfo			
+431c16e10f	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	26	preserve	-	_FocusTargetInfo			
+bf15f3f4bb	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	31	preserve	-	_FocusTargetInfo			
+f1781d6395	Moodles/GameGuiProcessors/FocusTargetInfoProcessor.cs	53	log	-	FocusTarget Requested update: {0}			
+107aabec31	Moodles/GameGuiProcessors/PartyListProcessor.cs	16	preserve	-	_PartyList			
+dfc676a554	Moodles/GameGuiProcessors/PartyListProcessor.cs	17	preserve	-	_PartyList			
+8eb95436a6	Moodles/GameGuiProcessors/PartyListProcessor.cs	18	preserve	-	_PartyList			
+58ec1e4c53	Moodles/GameGuiProcessors/PartyListProcessor.cs	26	preserve	-	_PartyList			
+e291dcd7e1	Moodles/GameGuiProcessors/PartyListProcessor.cs	27	preserve	-	_PartyList			
+3c2304adfc	Moodles/GameGuiProcessors/PartyListProcessor.cs	32	preserve	-	_PartyList			
+22f5a53447	Moodles/GameGuiProcessors/PartyListProcessor.cs	66	log	-	PartyList Requested update: {0}			
+2e23aa0f22	Moodles/GameGuiProcessors/PartyListProcessor.cs	127	preserve	-	<{0}>			
+d046456397	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	19	preserve	-	_StatusCustom0			
+bf4b0fe2d2	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	20	preserve	-	_StatusCustom1			
+115f02b196	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	21	preserve	-	_StatusCustom2			
+4645f2ac83	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	22	preserve	-	_StatusCustom0			
+ebbaa29b98	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	23	preserve	-	_StatusCustom1			
+8cb3681242	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	24	preserve	-	_StatusCustom2			
+fd7d1755ab	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	28	preserve	-	_StatusCustom0			
+86d7017dab	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	34	preserve	-	_StatusCustom1			
+e0e4f3265e	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	40	preserve	-	_StatusCustom2			
+8cc958b3fa	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	50	preserve	-	_StatusCustom0			
+9c6d4b48fe	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	51	preserve	-	_StatusCustom1			
+7ec038dba4	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	52	preserve	-	_StatusCustom2			
+d1b945ba32	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	53	preserve	-	_StatusCustom0			
+0c9e30597c	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	54	preserve	-	_StatusCustom1			
+04130e9182	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	55	preserve	-	_StatusCustom2			
+6c337e2555	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	63	preserve	-	_StatusCustom0			
+106addd899	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	70	preserve	-	_StatusCustom1			
+1e8ce62434	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	77	preserve	-	_StatusCustom2			
+7b7876e317	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	89	log	-	StatusCustom0 Requested update: {0}			
+94d45b4451	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	96	log	-	StatusCustom1 Requested update: {0}			
+86a7c5f551	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	103	log	-	StatusCustom2 Requested update: {0}			
+bf210c1d6b	Moodles/GameGuiProcessors/StatusCustomProcessor.cs	176	parser	-	StatusCustom2			
+001a7ef792	Moodles/GameGuiProcessors/StatusProcessor.cs	14	preserve	-	_Status			
+708482a8ab	Moodles/GameGuiProcessors/StatusProcessor.cs	15	preserve	-	_Status			
+0e8477ddb9	Moodles/GameGuiProcessors/StatusProcessor.cs	16	preserve	-	_Status			
+b8b65de196	Moodles/GameGuiProcessors/StatusProcessor.cs	24	preserve	-	_Status			
+ee3fd5570e	Moodles/GameGuiProcessors/StatusProcessor.cs	25	preserve	-	_Status			
+319eacb4b7	Moodles/GameGuiProcessors/StatusProcessor.cs	32	preserve	-	_Status			
+25368ba167	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	14	preserve	-	_TargetInfoBuffDebuff			
+1888802cae	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	15	preserve	-	_TargetInfoBuffDebuff			
+784f2022da	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	16	preserve	-	_TargetInfoBuffDebuff			
+afa4d35dde	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	24	preserve	-	_TargetInfoBuffDebuff			
+3ca11585ee	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	25	preserve	-	_TargetInfoBuffDebuff			
+e37f9a4a7f	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	30	preserve	-	_TargetInfoBuffDebuff			
+4afb3b9fa2	Moodles/GameGuiProcessors/TargetInfoBuffDebuffProcessor.cs	52	log	-	TargetInfo Requested update: {0}			
+5bad00bc33	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	14	preserve	-	_TargetInfo			
+c55f6dce8d	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	15	preserve	-	_TargetInfo			
+8b3a7b01a7	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	16	preserve	-	_TargetInfo			
+7950937029	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	24	preserve	-	_TargetInfo			
+efbfc03dc9	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	25	preserve	-	_TargetInfo			
+746dfa75c2	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	30	preserve	-	_TargetInfo			
+a902226e34	Moodles/GameGuiProcessors/TargetInfoProcessor.cs	52	log	-	TargetInfo Requested update: {0}			
+ea1decdf48	Moodles/Gui/StatusSelector.cs	13	preserve	-				
+ac0b4a22f3	Moodles/Gui/StatusSelector.cs	19	preserve	-	Select Icon			window title; the window is never opened (Open is commented out), its Draw runs inside the icon combo
+ee17451630	Moodles/Gui/StatusSelector.cs	36	translate	P1	Edited status no longer seems to exist.		編輯中的狀態似乎已不存在。	
+438c4cb75d	Moodles/Gui/StatusSelector.cs	42	internal-id	-				
+ec33012fa2	Moodles/Gui/StatusSelector.cs	42	translate	P1	Filter...		篩選...	
+0e8e27c106	Moodles/Gui/StatusSelector.cs	44	translate	P1	Prefill Data		預填資料	
+67e6862766	Moodles/Gui/StatusSelector.cs	45	translate	P1	Prefills the Title and Description inputs with data from the game itself regarding the icon. Requires those fields to be empty or unchanged from previous prefill data.		以遊戲本身關於該圖示的資料預填標題與說明欄位。需要這些欄位為空，或與先前預填的資料相同。	
+0340cb6e71	Moodles/Gui/StatusSelector.cs	47	translate	P1	Stackable		可堆疊	
+64ffd56f20	Moodles/Gui/StatusSelector.cs	48	translate	P1	Toggles the filter between all status effecs, those with stacks only, and those without any stacks at all.		在所有狀態、僅有層數的狀態、完全沒有層數的狀態之間切換篩選。	
+4ec2f2e5c6	Moodles/Gui/StatusSelector.cs	50	translate	P1	Class/Job:	Class/Job=職業#Addon:294:0;Class/Job=按職業排序#Addon:13992:0;Class/Job=職業名#Addon:14108:0	職業：	
+57511c83cb	Moodles/Gui/StatusSelector.cs	53	internal-id	-				
+6d3c9ec7fe	Moodles/Gui/StatusSelector.cs	53	parser	-	_			
+07011a1f61	Moodles/Gui/StatusSelector.cs	53	parser	-	 			
+76f126c230	Moodles/Gui/StatusSelector.cs	58	parser	-	_			
+fad80aa551	Moodles/Gui/StatusSelector.cs	58	parser	-	 			
+c29328774d	Moodles/Gui/StatusSelector.cs	69	translate	P1	Sorting:		排序：	
+bb78806c32	Moodles/Gui/StatusSelector.cs	72	internal-id	-				
+edf2052104	Moodles/Gui/StatusSelector.cs	74	internal-id	-	child			
+e655d629ec	Moodles/Gui/StatusSelector.cs	78	translate	P1	Favourites	Favourites=我的最愛#Addon:2081:0	我的最愛	
+0a1747432a	Moodles/Gui/StatusSelector.cs	83	translate	P1	Positive Status Effects	!Effects=效果#Addon:991:0;!Effects=畫面特效#Addon:4078:0	正面狀態	
+89fafb8957	Moodles/Gui/StatusSelector.cs	87	translate	P1	Negative Status Effects	!Effects=效果#Addon:991:0;!Effects=畫面特效#Addon:4078:0	負面狀態	
+47077a52cc	Moodles/Gui/StatusSelector.cs	91	translate	P1	Special Status Effects	!Effects=效果#Addon:991:0;!Effects=畫面特效#Addon:4078:0	特殊狀態	
+e74d2ee896	Moodles/Gui/StatusSelector.cs	102	parser	-				
+00e930dd89	Moodles/Gui/StatusSelector.cs	110	translate	P1	There are no elements that match filter conditions.	!Filter Conditions=設定篩選條件#Addon:1705:0	沒有符合篩選條件的項目。	
+04c1ba8df6	Moodles/Gui/StatusSelector.cs	113	internal-id	-	StatusTable			
+a31f0758ac	Moodles/Gui/StatusSelector.cs	117	internal-id	-	Col{0}			
+0dd0c121a4	Moodles/Gui/StatusSelector.cs	129	preserve	-	{0}			
+757899f460	Moodles/Gui/StatusSelector.cs	130	preserve	-	{0}			
+ba7a90293e	Moodles/Gui/StatusSelector.cs	143	preserve	-				
+83b8dcabe0	Moodles/Gui/TabAutomation.cs	17	preserve	-				
+70f4459483	Moodles/Gui/TabAutomation.cs	30	preserve	-				
+866a77f499	Moodles/Gui/TabAutomation.cs	30	translate	P1	Automation set {0}	automation=自動化#glossary	自動化組合 {0}	
+7d823cbd35	Moodles/Gui/TabAutomation.cs	35	internal-id	-				
+d1d8c0fe9d	Moodles/Gui/TabAutomation.cs	39	translate	P1	Enabled		已啟用	
+8269813f5e	Moodles/Gui/TabAutomation.cs	44	translate	P1	Show Editing		顯示編輯	
+9b13e5cd3e	Moodles/Gui/TabAutomation.cs	46	translate	P1	Reapply Automation	automation=自動化#glossary	重新套用自動化	
+8494edae94	Moodles/Gui/TabAutomation.cs	56	translate	P1	Rename Set		重新命名組合	
+958a0abe00	Moodles/Gui/TabAutomation.cs	59	internal-id	-				
+cca1ac90b9	Moodles/Gui/TabAutomation.cs	59	translate	P1	Any world	World=伺服器#glossary	任何伺服器	
+39f9d14b25	Moodles/Gui/TabAutomation.cs	61	translate	P1	Any world	World=伺服器#glossary	任何伺服器	
+decb9d4732	Moodles/Gui/TabAutomation.cs	70	internal-id	-				
+05fa99d6c5	Moodles/Gui/TabAutomation.cs	70	translate	P1	Character name	Character Name=角色名#Addon:14055:0;Character Name=姓名#Lobby:2038:3	角色名	
+41eff2fd4d	Moodles/Gui/TabAutomation.cs	72	preserve	-	 			
+b764732971	Moodles/Gui/TabAutomation.cs	77	translate	P1	Set to Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	設為角色	
+7b25e3ba34	Moodles/Gui/TabAutomation.cs	88	translate	P1	Set to Target		設為目標	
+ec212f2405	Moodles/Gui/TabAutomation.cs	100	internal-id	-				
+8de59c06dc	Moodles/Gui/TabAutomation.cs	102	internal-id	-				
+6b261a18d8	Moodles/Gui/TabAutomation.cs	103	internal-id	-				
+d78a51c0e8	Moodles/Gui/TabAutomation.cs	104	translate	P1	Preset / Job Restriction	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0;!Job=特職技能#Addon:684:0;!Job=特職#Addon:804:0	預設／職業限制	
+d9f0c208f1	Moodles/Gui/TabAutomation.cs	111	internal-id	-	Combo{0}			
+a8db823b56	Moodles/Gui/TabAutomation.cs	125	preserve	-	#{0}			
+4302d1f80c	Moodles/Gui/TabAutomation.cs	128	translate	P1	Moving Rule {0}...		移動規則 {0}...	
+20104ced6d	Moodles/Gui/TabAutomation.cs	129	preserve	-	ReorderAutomation			
+3ce60c32d2	Moodles/Gui/TabAutomation.cs	142	preserve	-	ReorderAutomation			
+eb7fcb3877	Moodles/Gui/TabAutomation.cs	155	translate	P1	Jobs:		職業：	
+94b2b9cf2f	Moodles/Gui/TabAutomation.cs	158	internal-id	-				
+bae1d67330	Moodles/Gui/TabAutomation.cs	158	translate	P1	Any job		任何職業	
+a56856b5ed	Moodles/Gui/TabAutomation.cs	166	translate	P1	New		新增	
+3d681f245c	Moodles/Gui/TabAutomation.cs	175	preserve	-	 			
+c8648d30c4	Moodles/Gui/TabAutomation.cs	185	internal-id	-				
+6c5ba2d226	Moodles/Gui/TabAutomation.cs	185	translate	P1	Select preset	!Select Preset=使用預設生產計畫#Addon:15116:0	選擇預設	
+9311e0019e	Moodles/Gui/TabAutomation.cs	188	internal-id	-				
+549640b92f	Moodles/Gui/TabAutomation.cs	188	translate	P1	Filter		篩選	
+8fa74fb3a2	Moodles/Gui/TabAutomation.cs	193	parser	-				
+d39b4c0c48	Moodles/Gui/TabAutomation.cs	195	preserve	-	/			
+0604108a33	Moodles/Gui/TabAutomation.cs	197	preserve	-	/			
+18a0cb0c2c	Moodles/Gui/TabAutomation.cs	200	internal-id	-	Selector{0}			
+466e5a347a	Moodles/Gui/TabAutomation.cs	202	preserve	-	{0}			
+b33ed8d1ea	Moodles/Gui/TabAutomation.cs	219	internal-id	-				
+99dd345b03	Moodles/Gui/TabAutomation.cs	219	translate	P1	Select Preset Here...	!Select Preset=使用預設生產計畫#Addon:15116:0	在此選擇預設...	
+f2390b974f	Moodles/Gui/TabAutomation.cs	222	internal-id	-				
+5858c1697f	Moodles/Gui/TabAutomation.cs	222	translate	P1	Filter		篩選	
+a77d5ee825	Moodles/Gui/TabAutomation.cs	227	parser	-				
+83e617980c	Moodles/Gui/TabAutomation.cs	229	preserve	-	/			
+6478cf7c46	Moodles/Gui/TabAutomation.cs	231	preserve	-	/			
+7e03fba86c	Moodles/Gui/TabAutomation.cs	234	internal-id	-	Selector{0}			
+731c2828d6	Moodles/Gui/TabAutomation.cs	236	preserve	-	{0}			
+eef5c47dfc	Moodles/Gui/TabFuckup.cs	13	preserve	-				
+0e329f5b2b	Moodles/Gui/TabFuckup.cs	18	translate	P1	Select status manager		選擇狀態管理器	
+193e44a3fd	Moodles/Gui/TabFuckup.cs	18	preserve	-	{0}			
+eccfdda609	Moodles/Gui/TabFuckup.cs	30	translate	P1	Self	Self=自己#Addon:3991:0;Self=自身#Addon:4127:0	自己	
+c220817392	Moodles/Gui/TabFuckup.cs	35	translate	P1	Target		目標	
+ec7d18f053	Moodles/Gui/TabFuckup.cs	41	internal-id	-				
+a7a9c140e8	Moodles/Gui/TabFuckup.cs	41	translate	P1	Players around		附近玩家	
+5732172384	Moodles/Gui/TabFuckup.cs	54	internal-id	-				
+e401e0832d	Moodles/Gui/TabFuckup.cs	54	translate	P1	Party	Party=組隊#Addon:176:0;Party=小隊#Addon:310:0	小隊	
+1f6b2860e0	Moodles/Gui/TabFuckup.cs	66	translate	P1	Clear all managers		清除所有管理器	
+0f4f5ea108	Moodles/Gui/TabFuckup.cs	72	translate	P1	Add		新增	
+7e70e96c18	Moodles/Gui/TabFuckup.cs	89	internal-id	-				
+3836e29278	Moodles/Gui/TabFuckup.cs	89	translate	P1	Icon: {0}		圖示：{0}	
+f549c23296	Moodles/Gui/TabFuckup.cs	113	translate	P1	Name		名稱	
+a6752a0dd2	Moodles/Gui/TabFuckup.cs	115	translate	P1	Description		說明	
+2120cb6a0c	Moodles/Gui/TabFuckup.cs	118	translate	P1	Duration, s	!Duration=委託時間#Addon:2334:0	持續時間，秒	
+028b2f7c11	Moodles/Gui/TabFuckup.cs	120	translate	P1	Applier		施加者	
+e53fb0ffe0	Moodles/Gui/TabFuckup.cs	122	translate	P1	Me		我	
+c65f413340	Moodles/Gui/TabFuckup.cs	124	translate	P1	Type		類型	
+aaadc570de	Moodles/Gui/TabFuckup.cs	125	translate	P1	Add		新增	
+05c37410ee	Moodles/Gui/TabFuckup.cs	133	translate	P1	Randomize and add	Randomize=隨機選擇#Addon:4831:0;Randomize=隨機#Addon:9062:0	隨機並新增	
+098f2ea509	Moodles/Gui/TabFuckup.cs	136	preserve	-	Random status {0}			generated test data stored as a status title or description
+7d5d28280e	Moodles/Gui/TabFuckup.cs	139	preserve	-				
+4111d318ed	Moodles/Gui/TabFuckup.cs	147	translate	P1	Random buffs		隨機強化	
+17715e346d	Moodles/Gui/TabFuckup.cs	149	translate	P1	add		新增	
+397aeaabb3	Moodles/Gui/TabFuckup.cs	154	preserve	-	Random status {0}			generated test data stored as a status title or description
+88cc3c29aa	Moodles/Gui/TabFuckup.cs	155	preserve	-	Random status description {0}\n {1}\n {2}			generated test data stored as a status title or description
+e443c59148	Moodles/Gui/TabFuckup.cs	158	preserve	-				
+9cd0dd2b53	Moodles/Gui/TabFuckup.cs	169	translate	P1	Copy bin		複製二進位	
+09055c3133	Moodles/Gui/TabFuckup.cs	174	translate	P1	Apply bin		套用二進位	
+a16648f24c	Moodles/Gui/TabFuckup.cs	183	preserve	-				
+655de91a59	Moodles/Gui/TabFuckup.cs	190	translate	P1	Name		名稱	
+94545b8dd6	Moodles/Gui/TabFuckup.cs	193	internal-id	-				
+7428bb25f1	Moodles/Gui/TabFuckup.cs	195	translate	P1	Description		說明	
+1e4728b9ed	Moodles/Gui/TabFuckup.cs	197	internal-id	-				
+b2668c7d3b	Moodles/Gui/TabFuckup.cs	199	translate	P1	Applier		施加者	
+387c98d029	Moodles/Gui/TabFuckup.cs	202	internal-id	-				
+c4fccb1193	Moodles/Gui/TabFuckup.cs	205	translate	P1	Expires		到期	
+e8bc70b748	Moodles/Gui/TabFuckup.cs	208	internal-id	-				
+592b51ba73	Moodles/Gui/TabFuckup.cs	211	translate	P1	Type		類型	
+5441e47d07	Moodles/Gui/TabFuckup.cs	213	translate	P1	Type		類型	
+0ac61a692d	Moodles/Gui/TabFuckup.cs	215	translate	P1	Dispelable		可解除	
+08c1ca1582	Moodles/Gui/TabFuckup.cs	217	translate	P1	Dispel	Dispel=解除#Addon:3725:0;Dispel=解除投影#Addon:11450:0	解除	
+7afbb65ae7	Moodles/Gui/TabFuckup.cs	219	preserve	-	AddShown			
+9392bcd9d1	Moodles/Gui/TabFuckup.cs	221	preserve	-	AddShown			
+169cc9fe00	Moodles/Gui/TabFuckup.cs	223	preserve	-	RemoveShown			
+2415cba2da	Moodles/Gui/TabFuckup.cs	225	preserve	-	RemoveShown			
+332434c2f1	Moodles/Gui/TabFuckup.cs	227	translate	P2	Ctrl			developer column header in the Cleanup tab, left English
+879b790f56	Moodles/Gui/TabFuckup.cs	229	translate	P1	Del		刪除	
+52b15cffa2	Moodles/Gui/TabFuckup.cs	239	translate	P1	Add Manager		新增管理器	
+6b7be34eb0	Moodles/Gui/TabFuckup.cs	251	translate	P1	Remove Status Manager		移除狀態管理器	
+f5a7b07a99	Moodles/Gui/TabMoodles.cs	14	preserve	-				
+d32cdecdb5	Moodles/Gui/TabMoodles.cs	26	preserve	-				
+59367914a1	Moodles/Gui/TabMoodles.cs	31	internal-id	-				
+c916c723cb	Moodles/Gui/TabMoodles.cs	36	translate	P1	Apply to Yourself		套用到自己	
+9b04ea148b	Moodles/Gui/TabMoodles.cs	45	translate	P1	No Target Selected		未選取目標	
+cca611bdaa	Moodles/Gui/TabMoodles.cs	45	translate	P1	Apply to Target ({0})		套用到目標（{0}）	
+a9035b2c26	Moodles/Gui/TabMoodles.cs	45	translate	P1	via GagSpeak		透過 GagSpeak	
+3aa0df3ffd	Moodles/Gui/TabMoodles.cs	45	translate	P1	Locally		本機	
+5a46cfffc5	Moodles/Gui/TabMoodles.cs	67	internal-id	-				
+fdc27d3dfe	Moodles/Gui/TabMoodles.cs	69	preserve	-	Name			table column name, never drawn (no TableHeadersRow)
+471294f6ff	Moodles/Gui/TabMoodles.cs	70	preserve	-	Field			table column name, never drawn (no TableHeadersRow)
+5e28ce0154	Moodles/Gui/TabMoodles.cs	74	preserve	-	TitleCharLimit			
+a066f94028	Moodles/Gui/TabMoodles.cs	74	preserve	-	{0}/150			
+f6ce4a9452	Moodles/Gui/TabMoodles.cs	75	translate	P1	Title:		標題：	
+6fef25698b	Moodles/Gui/TabMoodles.cs	86	translate	P1	Title can not be empty		標題不可為空	
+82bae94ce0	Moodles/Gui/TabMoodles.cs	90	internal-id	-				
+388620833b	Moodles/Gui/TabMoodles.cs	99	translate	P1	Icon:		圖示：	
+44deaad23a	Moodles/Gui/TabMoodles.cs	102	translate	P1	You must select an icon		必須選擇圖示	
+f366b289bf	Moodles/Gui/TabMoodles.cs	107	internal-id	-				
+338f96868a	Moodles/Gui/TabMoodles.cs	107	translate	P1	Icon: #{0} {1}		圖示：#{0} {1}	
+96ea6fef3e	Moodles/Gui/TabMoodles.cs	128	translate	P1	Custom VFX path:		自訂 VFX 路徑：	
+858404163a	Moodles/Gui/TabMoodles.cs	129	translate	P1	You may select a custom VFX to play upon application.		你可以選擇套用時播放的自訂 VFX。	
+9ca6d35982	Moodles/Gui/TabMoodles.cs	133	internal-id	-				
+244dc696e0	Moodles/Gui/TabMoodles.cs	133	translate	P1	VFX: {0}		VFX：{0}	
+2fc274a63c	Moodles/Gui/TabMoodles.cs	140	parser	-	Clear			
+6573b928b3	Moodles/Gui/TabMoodles.cs	152	translate	P1	Stacks:		層數：	
+3ee37e5617	Moodles/Gui/TabMoodles.cs	153	translate	P1	Where the game data contains information about sequential status effect stacks you can select the desired number here. Not all status effects that have stacks follow the same logic due to inconsistencies so the icon you're looking for may be elsewhere.		若遊戲資料中包含連續層數狀態的資訊，你可以在此選擇所需的層數。由於資料不一致，並非所有有層數的狀態都遵循相同邏輯，因此你要找的圖示可能在其他位置。	
+43327f76b2	Moodles/Gui/TabMoodles.cs	162	internal-id	-				
+c89d887fdd	Moodles/Gui/TabMoodles.cs	162	preserve	-	{0}			
+ec86c405af	Moodles/Gui/TabMoodles.cs	166	preserve	-	{0}			
+44da57e6df	Moodles/Gui/TabMoodles.cs	188	preserve	-	DescCharLimit			
+5cfc200730	Moodles/Gui/TabMoodles.cs	188	preserve	-	{0}/500			
+ad65555ace	Moodles/Gui/TabMoodles.cs	189	translate	P1	Description:		說明：	
+a70091b576	Moodles/Gui/TabMoodles.cs	200	internal-id	-				
+df357797c8	Moodles/Gui/TabMoodles.cs	209	translate	P1	Category:	Category=種類#Addon:612:0;Category=索引#Addon:5490:0;Category=全部條目#Addon:5495:0;Category=範圍#Addon:6624:0;Category=分類#Addon:9075:0;Category=主分類#Addon:13502:0;Category=類別#Addon:14644:0;Category=海島產品分類#Addon:15167:0	類別：	
+5fff705682	Moodles/Gui/TabMoodles.cs	220	translate	P1	Duration:	!Duration=委託時間#Addon:2334:0	持續時間：	
+4481de25e1	Moodles/Gui/TabMoodles.cs	223	translate	P1	Duration must be at least 1 second	!Duration=委託時間#Addon:2334:0	持續時間至少須為 1 秒	
+d2b5d55033	Moodles/Gui/TabMoodles.cs	226	translate	P1	Permanent		永久	
+d3293d23ff	Moodles/Gui/TabMoodles.cs	234	translate	P1	Sticky:		固定：	
+ebb22d5028	Moodles/Gui/TabMoodles.cs	235	translate	P1	When manually applied outside the scope of an automation preset, this Moodle will not be removed or overridden unless you right-click it off.	automation=自動化#glossary	在自動化預設範圍之外手動套用時，除非你以右鍵點擊移除，否則此 Moodle 不會被移除或覆蓋。	
+9e65385105	Moodles/Gui/TabMoodles.cs	238	internal-id	-				
+5e2c751b3e	Moodles/Gui/TabMoodles.cs	249	translate	P1	Imply Dispellable:		暗示可解除：	
+519edecca8	Moodles/Gui/TabMoodles.cs	250	translate	P1	Applies the dispellable indicator to this Moodle implying it can be removed via the use of Esuna. Only available for icons representing negative status effects.	Esuna=復原#Action:126:0	為此 Moodle 加上可解除標記，暗示可使用「復原」移除。僅適用於代表負面狀態的圖示。	
+b6c5b9e89c	Moodles/Gui/TabMoodles.cs	253	internal-id	-				
+4d62960908	Moodles/Gui/TabMoodles.cs	263	translate	P1	Increasing Stacks:	!Increasing=需求增加#Addon:15187:0	增加層數：	
+9621b30d5f	Moodles/Gui/TabMoodles.cs	264	translate	P1	Applying a Moodle already active will increase its stack count.\nYou can set how many stacks increase on reapplication.		對已生效的 Moodle 再次套用時會增加其層數。\n你可以設定重新套用時增加多少層。	
+ddfa131316	Moodles/Gui/TabMoodles.cs	268	internal-id	-				
+9a8b2f191d	Moodles/Gui/TabMoodles.cs	278	translate	P1	Increased Stack Count	!Stack=數量#Addon:4613:0	增加的層數	
+80bd44bdf9	Moodles/Gui/TabMoodles.cs	288	translate	P1	Apply on Dispell:		解除時套用：	
+d266c423db	Moodles/Gui/TabMoodles.cs	289	translate	P1	The selected Moodle gets applied automatically upon ANY dispell of the current Moodle.		當前 Moodle 以任何方式被解除時，會自動套用所選的 Moodle。	
+dd56b5a158	Moodles/Gui/TabMoodles.cs	294	translate	P1	Apply Moodle On Dispell...		解除時套用 Moodle...	
+237de67a5a	Moodles/Gui/TabMoodles.cs	301	internal-id	-				
+84bea30f01	Moodles/Gui/TabMoodles.cs	304	internal-id	-				
+29bdb56b42	Moodles/Gui/TabMoodles.cs	304	translate	P1	Filter		篩選	
+15bb821707	Moodles/Gui/TabMoodles.cs	306	translate	P1	Clear		清除	
+bc88475c18	Moodles/Gui/TabMoodles.cs	317	parser	-				
+84f508862c	Moodles/Gui/TabMoodles.cs	319	preserve	-	/			
+3a4134c854	Moodles/Gui/TabMoodles.cs	321	preserve	-	/			
+04f2acbcc3	Moodles/Gui/TabMoodles.cs	324	internal-id	-	Selector{0}			
+f4e4b22c17	Moodles/Gui/TabMoodles.cs	331	preserve	-	{0}			
+327c0dc8b9	Moodles/Gui/TabMoodles.cs	347	translate	P1	Transfer Stacks On Dispell:	!Transfer=繼承#Addon:15491:0	解除時轉移層數：	
+ade4f53aa2	Moodles/Gui/TabMoodles.cs	349	internal-id	-				
+56dd84df20	Moodles/Gui/TabMoodles.cs	358	translate	P1	Applicant:		施加者：	
+83de0d1086	Moodles/Gui/TabMoodles.cs	359	translate	P1	Indicates who applied the Moodle. Changes the colour of the duration counter to be green if the character name and world resolve to yourself.	Character Name=角色名#Addon:14055:0;Character Name=姓名#Lobby:2038:3;World=伺服器#glossary	標示是誰施加了此 Moodle。若角色名與伺服器解析為你自己，持續時間計數會變為綠色。	
+b68d25d61d	Moodles/Gui/TabMoodles.cs	362	internal-id	-				
+6133253c7c	Moodles/Gui/TabMoodles.cs	362	translate	P1	Player Name@World	Player Name=玩家名#Addon:9818:0;World=伺服器#glossary	玩家名@伺服器	
+59d2a2a1b2	Moodles/Gui/TabMoodles.cs	369	translate	P1	ID:	!ID=編號#Addon:1897:0	ID：	
+caad211088	Moodles/Gui/TabMoodles.cs	370	translate	P1	Used in commands to apply moodle.		用於以指令套用 Moodle。	
+19f590e6ca	Moodles/Gui/TabMoodles.cs	373	internal-id	-				
+c8c60023f3	Moodles/Gui/TabMoodles.cs	388	translate	P1	"This field supports formatting tags.\n[color=red]...[/color], [color=5]...[/color] - colored text.\n[glow=blue]...[/glow], [glow=7]...[/glow] - glowing text outline\nThe following colors are available:\n{0}\nFor extra color, look up numeric value with ""/xldata uicolor"" command\n[i]...[/i] - italic text"		此欄位支援格式標籤。\n[color=red]...[/color]、[color=5]...[/color] - 彩色文字。\n[glow=blue]...[/glow]、[glow=7]...[/glow] - 發光文字外框\n可用的顏色如下：\n{0}\n如需其他顏色，請以「/xldata uicolor」指令查詢數值\n[i]...[/i] - 斜體文字	
+1a959cc8ca	Moodles/Gui/TabMoodles.cs	388	parser	-	_			
+e351c36378	Moodles/Gui/TabPresets.cs	15	translate	P1	Replace all current statuses		取代所有目前的狀態	
+d9e3d3524b	Moodles/Gui/TabPresets.cs	16	translate	P1	Update duration of existing		更新現有狀態的持續時間	
+1d95f95ed4	Moodles/Gui/TabPresets.cs	17	translate	P1	Ignore existing		忽略現有狀態	
+1ba7932b69	Moodles/Gui/TabPresets.cs	19	preserve	-				
+3df7fb9a8e	Moodles/Gui/TabPresets.cs	40	preserve	-				
+29b471ce27	Moodles/Gui/TabPresets.cs	45	internal-id	-				
+384fc2ccb9	Moodles/Gui/TabPresets.cs	49	translate	P1	Apply to Yourself		套用到自己	
+9e7cbcdc59	Moodles/Gui/TabPresets.cs	58	translate	P1	No Target Selected		未選取目標	
+d342ac8e48	Moodles/Gui/TabPresets.cs	58	translate	P1	Apply to Target ({0})		套用到目標（{0}）	
+bd7ab0da75	Moodles/Gui/TabPresets.cs	58	translate	P1	via GagSpeak		透過 GagSpeak	
+89a1f87df2	Moodles/Gui/TabPresets.cs	58	translate	P1	Locally		本機	
+c356dc9253	Moodles/Gui/TabPresets.cs	83	translate	P1	Rename Preset	Preset=預設#Addon:14686:0;Preset=預設樣式#Addon:15020:0	重新命名預設	
+4c6bd0e675	Moodles/Gui/TabPresets.cs	83	translate	P1	Give preset a name		為預設命名	
+eb64614313	Moodles/Gui/TabPresets.cs	90	translate	P1	Application Effect	!Application=入會申請#Addon:102654:0	套用效果	
+0ae8fe5748	Moodles/Gui/TabPresets.cs	95	internal-id	-				
+ef02b61c90	Moodles/Gui/TabPresets.cs	95	translate	P1	Add new Moodle...		新增 Moodle...	
+4445a9d354	Moodles/Gui/TabPresets.cs	98	internal-id	-				
+a6522b78ed	Moodles/Gui/TabPresets.cs	98	translate	P1	Filter		篩選	
+025650808d	Moodles/Gui/TabPresets.cs	104	parser	-				
+7e5b7ac34c	Moodles/Gui/TabPresets.cs	106	preserve	-	/			
+43600ebca6	Moodles/Gui/TabPresets.cs	108	preserve	-	/			
+acb7a097de	Moodles/Gui/TabPresets.cs	111	internal-id	-	Selector{0}			
+8b034a4358	Moodles/Gui/TabPresets.cs	118	preserve	-	{0}			
+c5b640344d	Moodles/Gui/TabPresets.cs	131	internal-id	-				
+7961fc6e3a	Moodles/Gui/TabPresets.cs	133	preserve	-	Controls			table column name, never drawn (no TableHeadersRow)
+452fb1a534	Moodles/Gui/TabPresets.cs	134	preserve	-	Name			table column name, never drawn (no TableHeadersRow)
+48b5e5fa17	Moodles/Gui/TabPresets.cs	135	preserve	-	 			
+992120fc84	Moodles/Gui/TabPresets.cs	158	preserve	-	{0}			
+6b8653c99e	Moodles/Gui/TabPresets.cs	166	preserve	-	MoveRule			
+2257b251fc	Moodles/Gui/TabPresets.cs	168	log	-	DragDropSource = {0}			
+9fe79c1230	Moodles/Gui/TabPresets.cs	173	log	-	Current drag reset!			
+9d8c5d1743	Moodles/Gui/TabPresets.cs	182	preserve	-	MoveRule			
+89ca4f536b	Moodles/Gui/TabPresets.cs	198	preserve	-	{0}			
+44164e52de	Moodles/Gui/TabPresets.cs	199	preserve	-	{0}\n\n{1}			
+5d93dd2944	Moodles/Gui/TabPresets.cs	225	translate	P1	ID:	!ID=編號#Addon:1897:0	ID：	
+5d617d4b10	Moodles/Gui/TabPresets.cs	226	translate	P1	Used in commands to apply preset.		用於以指令套用預設。	
+8fa99d29f7	Moodles/Gui/TabPresets.cs	229	internal-id	-				
+575df4cb7e	Moodles/Gui/TabPresets.cs	235	preserve	-	 			
+6e1ee0d8ef	Moodles/Gui/TabSettings.cs	6	translate	P1	Enable Moodles		啟用 Moodles	
+18ab1f80ac	Moodles/Gui/TabSettings.cs	9	translate	P1	Enable Moodle VFX		啟用 Moodle VFX	
+1990d019c0	Moodles/Gui/TabSettings.cs	11	translate	P1	Restrict VFX application to party, friends and nearby players	friends=好友#Addon:2941:0	限制 VFX 僅套用於小隊、好友及附近玩家	
+a4c2399466	Moodles/Gui/TabSettings.cs	12	translate	P1	If enabled, VFX only will be played on your friends, party or nearby players (<15 yalms)	friends=好友#Addon:2941:0	啟用後，VFX 只會在你的好友、小隊或附近玩家（<15 星碼）身上播放	
+1f626ad378	Moodles/Gui/TabSettings.cs	14	translate	P1	Enable Fly/Popup Text		啟用跳出文字	
+edacd085f6	Moodles/Gui/TabSettings.cs	17	translate	P1	Simultaneous Fly/Popup Text Limit		同時顯示跳出文字上限	
+f51eeaadb6	Moodles/Gui/TabSettings.cs	18	translate	P1	Disable Moodles whilst Bound to Duty	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	處於任務中時停用 Moodles	
+6498fe1d89	Moodles/Gui/TabSettings.cs	19	translate	P1	Hides all active Moodles from players while you are currently undertaking a Duty, or engaged in battle, such as a levequest or treasure hunt.	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1;Treasure Hunt=尋寶#Addon:2276:0;levequest=理符任務#Addon:8337:0	在你執行任務，或處於戰鬥中，例如理符任務或尋寶時，對其他玩家隱藏所有作用中的 Moodle。	
+f27bf9e12f	Moodles/Gui/TabSettings.cs	20	translate	P1	Disable Moodles whilst in combat		戰鬥中停用 Moodles	
+9290a8c884	Moodles/Gui/TabSettings.cs	21	translate	P1	Hides all active Moodles from players while you are in combat, regardless of Duty state.	Duty=任務#Addon:2225:0;Duty=副本任務專用#Addon:3770:0;Duty=項目#Addon:15903:0;Duty=任務輔助#MainCommand:43:5;Duty=任務情報#MainCommandCategory:2:1	戰鬥中對其他玩家隱藏所有作用中的 Moodle，不論是否處於任務中。	
+4bc7965b75	Moodles/Gui/TabSettings.cs	22	translate	P1	Allow application of Automation Profiles on other player characters	automation=自動化#glossary	允許對其他玩家角色套用自動化設定檔	
+ba921e5f58	Moodles/Gui/TabSettings.cs	23	translate	P1	Automation Profiles are computationally expensive and therefore only apply to the local player (you) by default.	automation=自動化#glossary	自動化設定檔的運算成本高，因此預設只套用於本機玩家（你）。	
+f61cb16205	Moodles/Gui/TabSettings.cs	25	translate	P1	Icon Selector Scale		圖示選擇器縮放	
+041fcca43f	Moodles/Gui/TabSettings.cs	26	translate	P1	Display Command Feedback	Command=項目#Addon:1783:0;Command=指令#Addon:4965:0	顯示指令回饋	
+d0f472f022	Moodles/Gui/TabSettings.cs	27	translate	P1	Debug Mode		除錯模式	
+158a8c6004	Moodles/Gui/TabSettings.cs	28	translate	P1	Debug AutoSave		除錯自動儲存	
+b8cc80147b	Moodles/Gui/TabSettings.cs	30	translate	P1	Enable Moodle Cleanup Tab		啟用 Moodle 清理分頁	
+a0aa46f19c	Moodles/Gui/TabSettings.cs	32	translate	P1	Moodles can be Esunad		Moodle 可被「復原」解除	
+a45b346a2d	Moodles/Gui/TabSettings.cs	33	translate	P1	Others can Esuna Moodles	Others=NPC#Addon:2945:0;Others=其他#Addon:3146:0;Others=他人#Addon:7691:0;Others=其他玩家#Addon:12369:0;Esuna=復原#Action:126:0	其他人可使用「復原」解除 Moodle	
+77c8c7d60d	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	11	preserve	-	GagSpeak			
+ab8e1df699	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	20	translate	P1	GagSpeak Visible Pair Settings		GagSpeak 可見配對設定	
+6dafe6e96c	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	33	internal-id	-				
+daafa0d7e4	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	36	translate	P1	No GagSpeak Pairs are visible to view the permissions of. Select one to view permissions!		沒有可見的 GagSpeak 配對可供查看權限。請選擇一個以查看權限！	
+8eba0cc0c1	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	41	translate	P1	Your Permissions for {0}		你對 {0} 的權限	
+e5adf9bd38	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	41	translate	P1	Whitelist entry {0}	whitelist=白名單#glossary	白名單項目 {0}	
+3e4120a60e	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	42	internal-id	-				
+c8d01c74d2	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	46	preserve	-	ClientPermsForPair			
+668a5a2dc5	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	49	translate	P1	Permissions {0} set for You		{0} 設定給你的權限	
+1a017f94ed	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	49	translate	P1	Whitelist entry {0}	whitelist=白名單#glossary	白名單項目 {0}	
+14322b0e83	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	50	internal-id	-				
+eae6544741	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	53	preserve	-	PairPermsForClient			
+7870171b05	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	60	internal-id	-				
+df29158cd4	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	62	internal-id	-				
+c744e8e4bc	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	63	internal-id	-				
+7538e97f3b	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	67	translate	P1	Allowed Status Types:		允許的狀態類型：	
+08eec82610	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	71	translate	P1	Positive		正面	
+365bf92153	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	73	translate	P1	Negative		負面	
+7feb51e526	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	75	translate	P1	Special		特殊	
+678d11c7f8	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	80	translate	P1	Maximum Duration:	!Duration=委託時間#Addon:2334:0	最長持續時間：	
+f94cf10384	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	88	translate	P1	Any Duration	!Duration=委託時間#Addon:2334:0	任何持續時間	
+cb1c889abb	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	93	translate	P1	Apply Direction:		套用方向：	
+f3782c2354	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	97	translate	P1	Can Apply Our Moodles		可套用我方的 Moodle	
+b80d4f5da2	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	98	translate	P1	Can Apply Their Moodles		可套用對方的 Moodle	
+dbf24d8050	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	103	translate	P1	Status Removal:		移除狀態：	
+480228796d	Moodles/Gui/TabWhitelists/Tabs/GagspeakWhitelist.cs	106	translate	P1	Can Remove Moodles		可移除 Moodle	
+9b9ef05edd	Moodles/Gui/UI.cs	26	preserve	-	PeriodicConfigSave			
+d25112ae3a	Moodles/Gui/UI.cs	27	internal-id	-				
+fc7758fc33	Moodles/Gui/UI.cs	28	preserve	-	Moodles			
+f4cbc47e0e	Moodles/Gui/UI.cs	29	translate	P1	Presets	!Presets=預設解析度#Addon:4028:0;!Presets=預設技能組#Addon:5514:0	預設	
+0ed7040fd8	Moodles/Gui/UI.cs	30	translate	P1	Automation	automation=自動化#glossary	自動化	
+618b3d8808	Moodles/Gui/UI.cs	31	translate	P1	Whitelist	whitelist=白名單#glossary	白名單	
+121e19a7f7	Moodles/Gui/UI.cs	32	translate	P1	Settings		設定	
+6fb42b203d	Moodles/Gui/UI.cs	33	translate	P1	Cleanup		清理	
+0517494b09	Moodles/Gui/UI.cs	34	translate	P2	Debugger			debug tab (shown only with Debug Mode), left English
+799731a76a	Moodles/Gui/UI.cs	49	translate	P2	Apply SHE			
+4a02ec0162	Moodles/Gui/UI.cs	52	translate	P2	id			
+a7e234af9d	Moodles/Gui/UI.cs	54	preserve	-	a4			
+865407f39e	Moodles/Gui/UI.cs	56	preserve	-	a5			
+2290f944d4	Moodles/Gui/UI.cs	58	preserve	-	a6			
+77e30e2213	Moodles/Gui/UI.cs	60	preserve	-	a7			
+1de332f6c4	Moodles/Gui/UI.cs	61	translate	P2	Do			
+223099fa33	Moodles/Gui/UI.cs	66	translate	P2	Do (all players)			
+211fc80226	Moodles/Gui/UI.cs	78	translate	P2	Actor control hook			
+6bec870856	Moodles/Gui/UI.cs	80	translate	P2	Suppress			
+03cb76962c	Moodles/Gui/UI.cs	81	translate	P2	dec			
+892de87ab1	Moodles/Gui/UI.cs	82	translate	P2	hex			
+ab479fa64f	Moodles/Gui/UI.cs	89	translate	P2	Packet hook			
+d617c92cac	Moodles/Gui/UI.cs	91	translate	P2	Suppress			
+cb2a3f030d	Moodles/Gui/UI.cs	92	translate	P2	dec			
+5ee7328ad5	Moodles/Gui/UI.cs	93	translate	P2	hex			
+5f91328856	Moodles/Gui/UI.cs	100	translate	P2	Friendlist			
+22a6b1c51b	Moodles/Gui/UI.cs	102	preserve	-	\n			
+69d0b4cf49	Moodles/Gui/UI.cs	104	translate	P2	GSpeak players			
+8743b964ed	Moodles/Gui/UI.cs	106	translate	P2	GSpeakPlayers (From IPC Call)			
+c914c56865	Moodles/Gui/UI.cs	109	preserve	-	\n			
+f04048c361	Moodles/Gui/UI.cs	112	translate	P2	GSpeakPlayers (From Memory)			
+50965ec43f	Moodles/Gui/UI.cs	113	preserve	-	\n			
+3323588b62	Moodles/Gui/UI.cs	116	translate	P2	IPC			
+97d411afb1	Moodles/Gui/UI.cs	120	translate	P2	Visible party			
+abaefb158d	Moodles/Gui/UI.cs	122	preserve	-	\n			
+77e09fae24	Moodles/Gui/UI.cs	124	translate	P2	Flytext debugger	flytext=跳出文字#glossary		
+19339de034	Moodles/Gui/UI.cs	146	translate	P2	Enable bl hook			
+202529ad26	Moodles/Gui/UI.cs	151	translate	P2	Disable bl hook			
+da5820205e	Moodles/Gui/UI.cs	156	translate	P2	object			
+f360785a1b	Moodles/Gui/UI.cs	156	preserve	-	{0:X8}			
+82c675b9c1	Moodles/Gui/UI.cs	160	preserve	-	{0}			
+7ee327a03b	Moodles/Gui/UI.cs	164	translate	P2	Message id			
+d3c52d7356	Moodles/Gui/UI.cs	165	translate	P2	status id			
+d800c7f9c4	Moodles/Gui/UI.cs	166	preserve	-	a4			
+b709aa424c	Moodles/Gui/UI.cs	167	preserve	-	a5			
+5ff83b9c67	Moodles/Gui/UI.cs	168	preserve	-	a7			
+40e0400d8c	Moodles/Gui/UI.cs	169	preserve	-	a8			
+e9d0eae2e8	Moodles/Gui/UI.cs	170	translate	P2	From me			
+f8346add88	Moodles/Gui/UI.cs	171	translate	P2	Execute	Execute=執行#Addon:103:0;Execute=開始搜尋#Addon:327:0;Execute=確認#Addon:3762:0;Execute=發動胡思亂想#Addon:5633:0		
+0498a1161b	Moodles/Gui/UI.cs	177	translate	P2	Success			debugger toast
+c9314db94c	Moodles/Gui/UI.cs	182	translate	P2	Enable UI modifications			
+31ee157f63	Moodles/Gui/UI.cs	184	translate	P2	Status debugging			
+d16ba03295	Moodles/Gui/UI.cs	186	preserve	-	{0:X16}			
+0dde4c779d	Moodles/Gui/UI.cs	187	translate	P2	Statuses: {0}|{1}|{2}			
+0611d45337	Moodles/Gui/UI.cs	192	translate	P2	{0}, {1}, permanent: {2}, category: {3}			
+6bd27cf9a8	Moodles/Gui/UI.cs	197	translate	P2	Target id: {0:X16}			
+a88fa1994f	Moodles/Gui/UI.cs	200	translate	P2	SeenPlayers:\n{0}			
+46e4270898	Moodles/Gui/UI.cs	200	preserve	-	\n			
+2713582a97	Moodles/Gui/UICommon.cs	7	translate	P1	Positive		正面	
+12d4edde3b	Moodles/Gui/UICommon.cs	8	translate	P1	Negative		負面	
+0e62f8ebc8	Moodles/Gui/UICommon.cs	9	translate	P1	Special		特殊	
+4ab639f8a5	Moodles/Gui/UICommon.cs	14	translate	P1	Numerical		數字	
+bd02808bda	Moodles/Gui/UICommon.cs	15	translate	P1	Alphabetical	!Alphabetical=按好友名字排序#Addon:1675:0	字母	
+3e28e6d6c0	Moodles/IPCProcessor.cs	34	preserve	-	GagSpeak.GetHandledVisiblePairs			
+2cfcf61e13	Moodles/IPCProcessor.cs	40	preserve	-	GagSpeak.ApplyStatusesToPairRequest			
+d3f2c37b42	Moodles/IPCProcessor.cs	46	preserve	-	GagSpeak.VisiblePairsUpdated			
+6d038680ee	Moodles/IPCProcessor.cs	55	preserve	-	GagSpeak.Ready			
+7a709f8eed	Moodles/IPCProcessor.cs	60	log	-	GagSpeak Initialized, Fetching Initial List of Pairs.			
+f6c2b70525	Moodles/IPCProcessor.cs	69	preserve	-	GagSpeak.Disposing			
+716070d148	Moodles/IPCProcessor.cs	74	log	-	GagSpeak Disposed / Disabled. Clearing List of GSpeak Players.			
+ca8091f3d2	Moodles/IPCProcessor.cs	86	preserve	-	GagSpeak.ApplyStatusInfo			
+658c8b008d	Moodles/IPCProcessor.cs	92	log	-	GSpeak applied a status to the client: ({0})			
+c77ae19008	Moodles/IPCProcessor.cs	102	preserve	-	GagSpeak.ApplyStatusInfoList			
+23ce7434cd	Moodles/IPCProcessor.cs	108	log	-	GSpeak applied a list of statuses to the client: ({0})			
+2b2aac4b7f	Moodles/IPCProcessor.cs	108	preserve	-	,			
+8efe244e39	Moodles/IPCProcessor.cs	134	preserve	-	GagSpeak.StatusInfoAppliedByPair			
+61ccdca160	Moodles/IPCProcessor.cs	168	preserve	-	ClearStatusManagerByNameV2			
+9cc9932a13	Moodles/IPCProcessor.cs	182	preserve	-	ClearStatusManagerByPtrV2			
+878f2f7472	Moodles/IPCProcessor.cs	187	log	-	[IPC] Clear Status Manager Ptr is 0			
+51885c080a	Moodles/IPCProcessor.cs	194	log	-	[IPC] Clear Status Manager Game Object Reference is NULL			
+4d5f35ee48	Moodles/IPCProcessor.cs	207	preserve	-	ClearStatusManagerByPlayerV2			
+703ce79dbe	Moodles/IPCProcessor.cs	212	log	-	[IPC] Clear Status Manager PC is NULL			
+40a1ccb2a7	Moodles/IPCProcessor.cs	234	preserve	-	SetStatusManagerByNameV2			
+ac2f6636a9	Moodles/IPCProcessor.cs	250	preserve	-	SetStatusManagerByPtrV2			
+6ba25ec31e	Moodles/IPCProcessor.cs	260	preserve	-	SetStatusManagerByPlayerV2			
+b8aa1ce878	Moodles/IPCProcessor.cs	271	preserve	-	GetClientStatusManagerV2			
+0c178a910f	Moodles/IPCProcessor.cs	280	preserve	-	GetStatusManagerByNameV2			
+d90d7908c6	Moodles/IPCProcessor.cs	295	preserve	-	GetStatusManagerByPtrV2			
+495e5ea65f	Moodles/IPCProcessor.cs	304	preserve	-	GetStatusManagerByPlayerV2			
+bf798609a3	Moodles/IPCProcessor.cs	315	preserve	-	GetClientStatusManagerInfoV2			
+a3d91b7996	Moodles/IPCProcessor.cs	323	preserve	-	GetStatusManagerInfoByNameV2			
+b015414f20	Moodles/IPCProcessor.cs	338	preserve	-	GetStatusManagerInfoByPtrV2			
+f20a1e871c	Moodles/IPCProcessor.cs	347	preserve	-	GetStatusManagerInfoByPlayerV2			
+145cec40c2	Moodles/IPCProcessor.cs	401	preserve	-				
+4d29609002	Moodles/IPCProcessor.cs	480	log	-	Adding or Updating Moodle {0} to {1}			
+1b6bcd653e	Moodles/IPCTester.cs	20	preserve	-	Moodles			
+13ccc9d63d	Moodles/IPCTester.cs	26	log	-	IPC test: status manager modified ({0}): {1}			
+1679fef468	Moodles/IPCTester.cs	26	preserve	-	, 			
+2776521c82	Moodles/IPCTester.cs	32	log	-	IPC test: Moodle status modified {0}			
+b239b5a2c3	Moodles/IPCTester.cs	38	log	-	IPC test: Preset status modified {0}			
+33e59bb886	Moodles/IPCTester.cs	44	translate	P2	Version: {0}			
+c286dc5dc6	Moodles/IPCTester.cs	47	translate	P2	Copy (PC)	PC=其他玩家#Addon:13145:0		
+686769c7cc	Moodles/IPCTester.cs	51	translate	P2	Copy (ptr)			
+ede59186ef	Moodles/IPCTester.cs	55	translate	P2	Copy (name)			
+1570050b9f	Moodles/IPCTester.cs	59	translate	P2	Apply (PC)	PC=其他玩家#Addon:13145:0		
+9a7d341329	Moodles/IPCTester.cs	61	preserve	-				
+00b71d1383	Moodles/IPCTester.cs	63	translate	P2	Apply (ptr)			
+bbd2a44777	Moodles/IPCTester.cs	65	preserve	-				
+67fa8fa30a	Moodles/IPCTester.cs	67	translate	P2	Apply (name)			
+f3a73741c5	Moodles/IPCTester.cs	69	preserve	-				
+080bf51df7	Moodles/IPCTester.cs	71	translate	P2	Clear (PC)	PC=其他玩家#Addon:13145:0		
+5fec8f4713	Moodles/IPCTester.cs	75	translate	P2	Clear (ptr)			
+0f70a71bf2	Moodles/IPCTester.cs	79	translate	P2	Clear (name)			
+4e999492a3	Moodles/IPCTester.cs	86	translate	P2	Target a player			
+4ceec41a1f	Moodles/Memory/FlyText.cs	15	parser	-	48 85 C9 0F 84 ?? ?? ?? ?? 56 41 56			
+ad9472cb62	Moodles/Memory/FlyText.cs	23	log	-	BattleLog_AddActionLogMessageDetour: {0:X16}, {1:X16}, {2}, {3}, {4}, {5}, {6}, {7}, {8}			
+fe5c8a049c	Moodles/Memory/Memory.cs	9	parser	-	E8 ?? ?? ?? ?? 41 8D 45 3D			
+0073d7eb56	Moodles/Memory/Memory.cs	17	parser	-	44 0F B7 C2 4D 8B D1			
+628a7544d5	Moodles/Memory/Memory.cs	49	parser	-	E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 27 B2 01			
+77f6fda9a0	Moodles/Memory/Memory.cs	56	log	-	SheApplier {0}, {1:X16}, {2:X16}, {3}, {4}, {5}, {6}			
+4d2465734a	Moodles/Memory/Memory.cs	72	log	-	Path for IconID: {0} is empty			
+51e96f4a5e	Moodles/Memory/Memory.cs	75	log	-	Path for IconID: {0} is: {1}			
+8d6b7b5406	Moodles/Memory/Memory.cs	90	log	-	Path for SHE is empty			
+d6a5eebb61	Moodles/Memory/Memory.cs	96	log	-	Path for SHE is: {0}			
+cb2e2cd952	Moodles/Moodles.cs	40	preserve	-	/moodles			
+8a43a74e11	Moodles/Moodles.cs	40	translate	P0	Open plugin interface	plugin=插件#glossary	開啟插件介面	
+3b7f78a62b	Moodles/Moodles.cs	41	preserve	-	/moodle			
+739aa82c07	Moodles/Moodles.cs	41	translate	P0	Add or remove moodles		新增或移除 Moodle	
+53ff39fc20	Moodles/Moodles.cs	66	log	-	Begin status manager cleanup.			
+7ae34e4358	Moodles/Moodles.cs	72	log	-	  Deleting empty status manager for {0}			
+d99d97590e	Moodles/Moodles.cs	128	log	-	{0} is now GSpeak player. Status manager ephemeral, automation disabled.			
+7d901e0766	Moodles/Moodles.cs	137	log	-	{0} is no longer GSpeak player. Status manager persistent, automation enabled.			
+d124ac9403	Moodles/Moodles.cs	150	log	-	Can modify UI event			
+e6c87fcb18	Moodles/Moodles.cs	158	log	-	Can no longer modify UI			
+d41d2948ce	Moodles/Moodles.cs	176	log	-	Removing ephemeral status manager for {0}			
+f58cc26406	Moodles/Moodles.cs	201	log	-	Begin apply automation for {0}			
+d311361466	Moodles/Moodles.cs	205	log	-	Skipping automation for {0} because status manager is controlled by an external plugin			
+7be5c1dec8	Moodles/Moodles.cs	213	log	-	Applied preset {0} / {1}			
+1577d10468	Moodles/Moodles.json	5	hardcoded	P0	Design and apply your own status effects with custom formatting, durations, and other accoutrements.	design=設計#glossary	設計並套用你自己的狀態，可自訂格式、持續時間及其他配件。	
+4f5919055d	Moodles/Moodles.json	7	hardcoded	P0	Crippling depression now in the form of a debuff, kupo!		毀滅性的憂鬱，現在以弱化狀態的形式登場，咕波！	
+03e9b56f3d	Moodles/MyStatusManager.cs	39	log	-	Status {0} was not added because it is null			
+e358abd687	Moodles/OtterGuiHandlers/AutomationList.cs	16	parser	-				
+d31b054fe9	Moodles/OtterGuiHandlers/AutomationList.cs	45	preserve	-	{0} ({1})			
+ae1d8b351a	Moodles/OtterGuiHandlers/AutomationList.cs	45	translate	P1	Any world	World=伺服器#glossary	任何伺服器	
+48fa87bac0	Moodles/OtterGuiHandlers/AutomationList.cs	46	preserve	-	{0}			
+9c51c4a13c	Moodles/OtterGuiHandlers/AutomationList.cs	48	preserve	-	{0}			
+fc37a4971b	Moodles/OtterGuiHandlers/AutomationList.cs	50	preserve	-	{0}\n 			
+c706ba5372	Moodles/OtterGuiHandlers/AutomationList.cs	50	translate	P1	Automation set {0}	automation=自動化#glossary	自動化組合 {0}	
+c7f4ada19f	Moodles/OtterGuiHandlers/HeaderDrawer.cs	50	translate	P1	Toggle incognito mode off.	incognito=匿名#glossary	關閉匿名模式。	
+1ab95eaa98	Moodles/OtterGuiHandlers/HeaderDrawer.cs	56	translate	P1	Toggle incognito mode on.	incognito=匿名#glossary	開啟匿名模式。	
+0c7461836f	Moodles/OtterGuiHandlers/HeaderDrawer.cs	64	internal-id	-	###noneText			
+f6cb2ba9f6	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	14	preserve	-	MoodleFileSystem.json			
+05007c205c	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	41	log	-	Deleting {0}			
+a5ac5aca5a	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	71	log	-	Request conversion of {0} {1} to name			
+35750dfe71	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	72	preserve	-	Unnamed 			file-system node name stored in the configuration
+98e9be863e	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	77	log	-	Request conversion of {0} {1} to identifier			
+8ee8a47b38	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	91	log	-	Error saving MoodleFileSystem:			
+c2ca08107c	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	98	log	-	Saving {0}  {1}			
+4fed07655a	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	104	preserve	-				
+d47857351a	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	127	preserve	-	                                                       			
+bd57f101e9	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	132	translate	P1	Copy to clipboard.		複製到剪貼簿。	
+ecb18e9931	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	143	translate	P1	Try to import a moodle from your clipboard.		嘗試從剪貼簿匯入 Moodle。	
+d3e89fe85f	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	151	internal-id	-				
+991161d7c6	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	155	translate	P0	Could not import data from clipboard.		無法從剪貼簿匯入資料。	
+fca8aa2cc9	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	161	preserve	-	moodle			noun passed to OtterGui DeleteSelectionButton; drawn inside the library English tooltip
+18b7db3b69	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	161	preserve	-	moodles			noun passed to OtterGui DeleteSelectionButton; drawn inside the library English tooltip
+96c16af38a	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	166	translate	P1	Create new status		建立新狀態	
+6656fa3cc0	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	171	internal-id	-				
+8be0d6edf1	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	177	internal-id	-				
+9d89863707	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	180	parser	-				
+89c37df6ed	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	182	translate	P0	Name can not be empty!		名稱不可為空！	
+ef291c52f7	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	198	translate	P0	Invalid clipboard data		剪貼簿資料無效	
+89b2fa11fe	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	204	translate	P0	Error: {0}		錯誤：{0}	
+3bbcd52ed7	Moodles/OtterGuiHandlers/MoodleFileSystem.cs	222	translate	P0	This name already exists!		此名稱已存在！	
+a8e56ea16a	Moodles/OtterGuiHandlers/PresetFileSystem.cs	13	preserve	-	PresetFileSystem.json			
+182a2e6f76	Moodles/OtterGuiHandlers/PresetFileSystem.cs	50	log	-	Deleting {0}			
+9ccda0d5a9	Moodles/OtterGuiHandlers/PresetFileSystem.cs	69	log	-	Request conversion of {0} to name			
+c862007475	Moodles/OtterGuiHandlers/PresetFileSystem.cs	70	preserve	-	Unnamed 			file-system node name stored in the configuration
+2c65e8c228	Moodles/OtterGuiHandlers/PresetFileSystem.cs	75	log	-	Request conversion of {0} to identifier			
+6eb86ce67f	Moodles/OtterGuiHandlers/PresetFileSystem.cs	89	log	-	Error saving PresetFileSystem:			
+9db9ab5440	Moodles/OtterGuiHandlers/PresetFileSystem.cs	96	log	-	Saving {0}			
+9c95d88e3e	Moodles/OtterGuiHandlers/PresetFileSystem.cs	103	preserve	-				
+527f730db4	Moodles/OtterGuiHandlers/PresetFileSystem.cs	125	preserve	-	                                                       			
+f86a5a4476	Moodles/OtterGuiHandlers/PresetFileSystem.cs	130	translate	P1	Copy to clipboard.		複製到剪貼簿。	
+2d6d41ae53	Moodles/OtterGuiHandlers/PresetFileSystem.cs	141	translate	P1	Try to import a profile from your clipboard.	profile=設定檔#glossary	嘗試從剪貼簿匯入設定檔。	
+acc6bca365	Moodles/OtterGuiHandlers/PresetFileSystem.cs	149	internal-id	-				
+faf2a6c164	Moodles/OtterGuiHandlers/PresetFileSystem.cs	153	translate	P0	Could not import data from clipboard.		無法從剪貼簿匯入資料。	
+ff4f061f3a	Moodles/OtterGuiHandlers/PresetFileSystem.cs	159	preserve	-	preset			noun passed to OtterGui DeleteSelectionButton; drawn inside the library English tooltip
+5da80f2dc5	Moodles/OtterGuiHandlers/PresetFileSystem.cs	159	preserve	-	presets			noun passed to OtterGui DeleteSelectionButton; drawn inside the library English tooltip
+2e208ea964	Moodles/OtterGuiHandlers/PresetFileSystem.cs	164	translate	P1	Create new preset		建立新預設	
+ad8eba4506	Moodles/OtterGuiHandlers/PresetFileSystem.cs	169	internal-id	-				
+f4a9dbff07	Moodles/OtterGuiHandlers/PresetFileSystem.cs	175	internal-id	-				
+4bf27647a9	Moodles/OtterGuiHandlers/PresetFileSystem.cs	178	parser	-				
+c6019771c7	Moodles/OtterGuiHandlers/PresetFileSystem.cs	180	translate	P0	Name can not be empty!		名稱不可為空！	
+cf1e2cc21d	Moodles/OtterGuiHandlers/PresetFileSystem.cs	203	translate	P0	This name already exists!		此名稱已存在！	
+80b3d035ba	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistGSpeak.cs	13	parser	-				
+2ab286804e	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistGSpeak.cs	21	preserve	-	{0}			
+e0867cad00	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistGSpeak.cs	21	translate	P1	WhitelistEntry {0}		白名單項目 {0}	
+ecea9c63dd	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	45	internal-id	-	##ItemSelector			
+3a820e7828	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	53	internal-id	-	{0}DragDrop			
+65a134b930	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	54	internal-id	-	{0}Move			
+6babae6f15	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	58	internal-id	-	##ItemSelectorDragDrop			
+eeffcdf876	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	59	internal-id	-	##ItemSelectorMove			
+d2b6ba6f2b	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	87	internal-id	-	##ItemSelector			
+90acf6ad80	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	229	translate	P1	Reordering {0}...		重新排序 {0}...	
+aa8ad9131b	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	262	internal-id	-				
+20076a423b	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	262	translate	P1	Filter...		篩選...	
+1f366f4070	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	308	internal-id	-				
+e1b1b6a63a	Moodles/OtterGuiHandlers/Whitelist/GSpeak/WhitelistItemSelectorGSpeak.cs	327	internal-id	-				
+651ba04cf5	Moodles/Utils.cs	31	preserve	-				
+b2c6dde0a9	Moodles/Utils.cs	34	log	-	Could not apply status: {0}			
+353fc39423	Moodles/Utils.cs	43	preserve	-				
+a9a26dfbd6	Moodles/Utils.cs	45	translate	P0	Broadcast success		廣播成功	
+88252c0eb8	Moodles/Utils.cs	49	translate	P0	Broadcast failed		廣播失敗	
+d51b4888a5	Moodles/Utils.cs	57	preserve	-				
+2ad38a114f	Moodles/Utils.cs	60	translate	P0	Could not apply status: {0}		無法套用狀態：{0}	
+dcfe3c7e07	Moodles/Utils.cs	64	preserve	-				
+86861bf8be	Moodles/Utils.cs	66	translate	P0	Broadcast success		廣播成功	
+05894e569d	Moodles/Utils.cs	70	translate	P0	Broadcast failed		廣播失敗	
+02008bf3ff	Moodles/Utils.cs	89	translate	P1	D		日	Days/Hours/Minutes/Seconds drag-box labels
+cccd90e937	Moodles/Utils.cs	93	translate	P1	H		時	Days/Hours/Minutes/Seconds drag-box labels
+49dfd0f1b9	Moodles/Utils.cs	97	translate	P1	M		分	Days/Hours/Minutes/Seconds drag-box labels
+da7fa44a34	Moodles/Utils.cs	101	translate	P1	S		秒	Days/Hours/Minutes/Seconds drag-box labels
+1273b600f7	Moodles/Utils.cs	127	parser	-				
+c5994ffda2	Moodles/Utils.cs	129	preserve	-	{0}@{1}			
+ca6e2a1b61	Moodles/Utils.cs	168	parser	-	ProjectGagSpeak			
+b125290c9d	Moodles/Utils.cs	209	translate	P1	Any		任何	
+3237e3275f	Moodles/Utils.cs	211	preserve	-	\n			
+44502423f4	Moodles/Utils.cs	212	translate	P1	{0} selected		已選取 {0} 項	
+411ec75437	Moodles/Utils.cs	222	preserve	-	 			
+8071593b49	Moodles/Utils.cs	222	preserve	-	{0}.			
+319258aeb8	Moodles/Utils.cs	222	preserve	-	 			
+dcee60a676	Moodles/Utils.cs	299	log	-	Creating new status manager for {0}			
+4d718bc189	Moodles/Utils.cs	323	parser	-	[color=			
+07bd18d7eb	Moodles/Utils.cs	334	parser	-	[/color]			
+f752f630f7	Moodles/Utils.cs	340	parser	-	[glow=			
+a6126547bf	Moodles/Utils.cs	351	parser	-	[/glow]			
+daccfcdd27	Moodles/Utils.cs	357	parser	-	[i]			
+617e1883c0	Moodles/Utils.cs	362	parser	-	[/i]			
+577b52e309	Moodles/Utils.cs	377	preserve	-	\u0000			
+1ae2e36767	Moodles/Utils.cs	380	translate	P1	Error: Opening and closing elements mismatch.		錯誤：起始與結束元素不相符。	
+073eb63192	Moodles/Utils.cs	381	preserve	-	{0}\u0000			
+180d2c0676	Moodles/Utils.cs	383	translate	P1	Error: Color is out of range.		錯誤：顏色超出範圍。	
+4d00ec1bfe	Moodles/Utils.cs	384	preserve	-	{0}\u0000			
+1b2bb363f1	Moodles/Utils.cs	388	translate	P1	Error: please check syntax.		錯誤：請檢查語法。	
+867a73a1c8	Moodles/Utils.cs	389	preserve	-	{0}\u0000			
+dd4a76d23a	Moodles/Utils.cs	393	parser	-	(\\[color=[0-9a-zA-Z]+\\])|(\\[\\/color\\])|(\\[glow=[0-9a-zA-Z]+\\])|(\\[\\/glow\\])|(\\[i\\])|(\\[\\/i\\])			
+f776a97fb8	Moodles/Utils.cs	393	parser	-	en-US			
+1252f7dea8	Moodles/Utils.cs	416	preserve	-				
+8d4222a36e	Moodles/Utils.cs	416	parser	-	vfx/common/eff/{0}.avfx			
+521de928d2	Moodles/Utils.cs	471	log	-	Cleaning up corrupted stats {0}			
+a843ddb1dd	Moodles/Utils.cs	477	log	-	Adjusting icon id for {0}			
+c631bf5726	Moodles/Utils.cs	485	log	-	Cleaning up corrupted presets {0}			

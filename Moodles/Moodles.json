@@ -2,9 +2,9 @@
     "Author": "kawaii, Glyceri",
     "Name": "Moodles",
     "InternalName": "Moodles",
-    "Description": "Design and apply your own status effects with custom formatting, durations, and other accoutrements.",
+    "Description": "設計並套用你自己的狀態，可自訂格式、持續時間及其他配件。",
     "ApplicableVersion": "any",
-    "Punchline": "Crippling depression now in the form of a debuff, kupo!",
+    "Punchline": "毀滅性的憂鬱，現在以弱化狀態的形式登場，咕波！",
     "RepoUrl": "https://github.com/kawaii/Moodles",
     "AcceptsFeedback": false,
     "DalamudApiLevel": 13

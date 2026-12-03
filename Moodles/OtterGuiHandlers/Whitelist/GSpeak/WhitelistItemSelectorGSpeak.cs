@@ -226,7 +226,7 @@ public class WhitelistItemSelectorGSpeak<T>
             {
                 _dragDropData = idx;
                 ImGui.SetDragDropPayload(MoveLabel, default, 0);
-                ImGui.TextUnformatted($"Reordering {idx + 1}...");
+                ImGui.TextUnformatted(Loc.F("Reordering {0}...", idx + 1));
             }
         }
 
@@ -259,7 +259,7 @@ public class WhitelistItemSelectorGSpeak<T>
         var newFilter = Filter;
         using var style = ImRaii.PushStyle(ImGuiStyleVar.FrameRounding, 0);
         ImGui.SetNextItemWidth(width);
-        var enterPressed = ImGui.InputTextWithHint($"###emptyID_{newFilter}", "Filter...", ref newFilter, 64, ImGuiInputTextFlags.EnterReturnsTrue);
+        var enterPressed = ImGui.InputTextWithHint($"###emptyID_{newFilter}", Loc.T("Filter..."), ref newFilter, 64, ImGuiInputTextFlags.EnterReturnsTrue);
         if(newFilter != Filter)
         {
             Filter = newFilter;

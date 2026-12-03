@@ -44,29 +44,29 @@ public partial class MyStatus
     {
         if(IconID == 0)
         {
-            error = ("Icon is not set");
+            error = Loc.T("Icon is not set");
             return false;
         }
         if (IconID < 200000)
         {
-            error = ("Icon is a Pre 7.1 Moodle!");
+            error = Loc.T("Icon is a Pre 7.1 Moodle!");
             return false;
         }
         if (Title.Length == 0)
         {
-            error = ("Title is not set");
+            error = Loc.T("Title is not set");
             return false;
         }
         if(TotalDurationSeconds < 1 && !NoExpire)
         {
-            error = ("Duration is not set");
+            error = Loc.T("Duration is not set");
             return false;
         }
         {
             Utils.ParseBBSeString(Title, out var parseError);
             if(parseError != null)
             {
-                error = $"Syntax error in title: {parseError}";
+                error = Loc.F("Syntax error in title: {0}", parseError);
                 return false;
             }
         }
@@ -74,7 +74,7 @@ public partial class MyStatus
             Utils.ParseBBSeString(Description, out var parseError);
             if(parseError != null)
             {
-                error = $"Syntax error in description: {parseError}";
+                error = Loc.F("Syntax error in description: {0}", parseError);
                 return false;
             }
         }

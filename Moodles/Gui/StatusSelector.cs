@@ -33,21 +33,21 @@ public class StatusSelector : Window
     {
         if(!Valid)
         {
-            ImGuiEx.TextV(EColor.RedBright, "Edited status no longer seems to exist.");
+            ImGuiEx.TextV(EColor.RedBright, Loc.T("Edited status no longer seems to exist."));
         }
 
         var statusInfos = IconArray.Select(Utils.GetIconInfo).Where(x => x.HasValue).Cast<IconInfo>();
 
         ImGui.SetNextItemWidth(150f);
-        ImGui.InputTextWithHint("##search", "Filter...", ref Filter, 50);
+        ImGui.InputTextWithHint("##search", Loc.T("Filter..."), ref Filter, 50);
         ImGui.SameLine();
-        ImGui.Checkbox("Prefill Data", ref C.AutoFill);
-        ImGuiEx.HelpMarker("Prefills the Title and Description inputs with data from the game itself regarding the icon. Requires those fields to be empty or unchanged from previous prefill data.");
+        ImGui.Checkbox(Loc.T("Prefill Data"), ref C.AutoFill);
+        ImGuiEx.HelpMarker(Loc.T("Prefills the Title and Description inputs with data from the game itself regarding the icon. Requires those fields to be empty or unchanged from previous prefill data."));
         ImGui.SameLine();
-        ImGuiEx.Checkbox("Stackable", ref IsStackable);
-        ImGuiEx.HelpMarker("Toggles the filter between all status effecs, those with stacks only, and those without any stacks at all.");
+        ImGuiEx.Checkbox(Loc.T("Stackable"), ref IsStackable);
+        ImGuiEx.HelpMarker(Loc.T("Toggles the filter between all status effecs, those with stacks only, and those without any stacks at all."));
         ImGui.SameLine();
-        ImGuiEx.Text("Class/Job:");
+        ImGuiEx.Text(Loc.T("Class/Job:"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(120f);
         if(ImGui.BeginCombo("##job", Jobs.Select(x => x.ToString().Replace("_", " ")).PrintRange(out var fullList)))
@@ -66,29 +66,29 @@ public class StatusSelector : Window
             ImGui.EndCombo();
         }
         ImGui.SameLine();
-        ImGuiEx.Text("Sorting:");
+        ImGuiEx.Text(Loc.T("Sorting:"));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
-        ImGuiEx.EnumCombo("##order", ref C.IconSortOption);
+        ImGuiEx.EnumCombo("##order", ref C.IconSortOption, UICommon.SortOptionNames());
 
         if(ImGui.BeginChild("child"))
         {
             if(C.FavIcons.Count > 0)
             {
-                if(ImGui.CollapsingHeader("Favourites"))
+                if(ImGui.CollapsingHeader(Loc.Label("Favourites")))
                 {
                     DrawIconTable(statusInfos.Where(x => C.FavIcons.Contains(x.IconID)).OrderBy(x => x.IconID));
                 }
             }
-            if(ImGui.CollapsingHeader("Positive Status Effects"))
+            if(ImGui.CollapsingHeader(Loc.Label("Positive Status Effects")))
             {
                 DrawIconTable(statusInfos.Where(x => x.Type == StatusType.Positive).OrderBy(x => x.IconID));
             }
-            if(ImGui.CollapsingHeader("Negative Status Effects"))
+            if(ImGui.CollapsingHeader(Loc.Label("Negative Status Effects")))
             {
                 DrawIconTable(statusInfos.Where(x => x.Type == StatusType.Negative).OrderBy(x => x.IconID));
             }
-            if(ImGui.CollapsingHeader("Special Status Effects"))
+            if(ImGui.CollapsingHeader(Loc.Label("Special Status Effects")))
             {
                 DrawIconTable(statusInfos.Where(x => x.Type == StatusType.Special).OrderBy(x => x.IconID));
             }
@@ -107,7 +107,7 @@ public class StatusSelector : Window
         if(C.IconSortOption == SortOption.Numerical) infos = infos.OrderBy(x => x.IconID);
         if(!infos.Any())
         {
-            ImGuiEx.TextV(EColor.RedBright, $"There are no elements that match filter conditions.");
+            ImGuiEx.TextV(EColor.RedBright, Loc.T("There are no elements that match filter conditions."));
         }
         var cols = Math.Clamp((int)(ImGui.GetWindowSize().X / 200f), 1, 10);
         if(ImGui.BeginTable("StatusTable", cols, ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingStretchSame))

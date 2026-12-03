@@ -61,7 +61,7 @@ public static class MoodleCommandProcessor
 
         if(moodleState == MoodleState.INVALID)
         {
-            throw new MoodleChatException($"'{lastCommandPart}' is invalid syntax. Use: apply|remove|toggle|help");
+            throw new MoodleChatException(Loc.F("'{0}' is invalid syntax. Use: apply|remove|toggle|help", lastCommandPart));
         }
         else if(moodleState == MoodleState.Help)
         {
@@ -73,7 +73,7 @@ public static class MoodleCommandProcessor
 
         if(targetState == TargetState.INVALID)
         {
-            throw new MoodleChatException($"'{lastCommandPart}' is invalid syntax. Use: self|target|\"Firstname Lastname\"|\"Firstname Lastname@world\"");
+            throw new MoodleChatException(Loc.F("'{0}' is invalid syntax. Use: self|target|\"Firstname Lastname\"|\"Firstname Lastname@world\"", lastCommandPart));
         }
         else if(targetState == TargetState.Custom)
         {
@@ -84,14 +84,14 @@ public static class MoodleCommandProcessor
 
         if(moodleType == MoodleType.INVALID)
         {
-            throw new MoodleChatException($"'{lastCommandPart}' is invalid syntax. Use: moodle|preset|automation");
+            throw new MoodleChatException(Loc.F("'{0}' is invalid syntax. Use: moodle|preset|automation", lastCommandPart));
         }
 
         var moodleNameType = ParseMoodleNameType(commandArgs);
 
         if(moodleNameType == MoodleNameType.INVALID)
         {
-            throw new MoodleChatException($"'{lastCommandPart}' is invalid syntax. Use: \"GUID\"|\"ELEMENT NAME\"|\"automationName\"|all");
+            throw new MoodleChatException(Loc.F("'{0}' is invalid syntax. Use: \"GUID\"|\"ELEMENT NAME\"|\"automationName\"|all", lastCommandPart));
         }
 
         customCounter = 0;
@@ -196,7 +196,7 @@ public static class MoodleCommandProcessor
     {
         if(moodleNameType == MoodleNameType.GUID)
         {
-            throw new MoodleChatException("GUID is an invalid parameter type for automation.");
+            throw new MoodleChatException(Loc.T("GUID is an invalid parameter type for automation."));
         }
 
         IPlayerCharacter playerCharacter = null;
@@ -215,11 +215,11 @@ public static class MoodleCommandProcessor
             {
                 if(Svc.Targets.Target == null)
                 {
-                    throw new MoodleChatException("No target selected.");
+                    throw new MoodleChatException(Loc.T("No target selected."));
                 }
                 else
                 {
-                    throw new MoodleChatException("Target is not a valid player.");
+                    throw new MoodleChatException(Loc.T("Target is not a valid player."));
                 }
             }
         }
@@ -230,7 +230,7 @@ public static class MoodleCommandProcessor
 
         if(playerCharacter == null)
         {
-            throw new MoodleChatException("An error occured whilst obtaining the selected target.");
+            throw new MoodleChatException(Loc.T("An error occured whilst obtaining the selected target."));
         }
 
         var customString = GetCustomString();
@@ -249,7 +249,7 @@ public static class MoodleCommandProcessor
 
         if(selectedProfile == null)
         {
-            throw new MoodleChatException($"Automation with the name '{customString}' does not exist.");
+            throw new MoodleChatException(Loc.F("Automation with the name '{0}' does not exist.", customString));
         }
 
         if(moodleState == MoodleState.Toggle)
@@ -294,47 +294,47 @@ public static class MoodleCommandProcessor
     private static void HandleHelp()
     {
         Svc.Chat.Print(
-            "Moodles Help: \n" +
+            Loc.T("Moodles Help: \n") +
             "\n" +
-            "A Moodles command is build as followed:\n" +
+            Loc.T("A Moodles command is build as followed:\n") +
             "    /moodle [action] [target selector] [element type] [element name]\n" +
             "\n" +
-            "Example command: /moodle apply self moodle \"moodlename\"\n" +
-            "Or: /moodle toggle \"Firstname Lastname@Homeworldname\" automation \"automationname\"\n"  +
+            Loc.T("Example command: /moodle apply self moodle \"moodlename\"\n") +
+            Loc.T("Or: /moodle toggle \"Firstname Lastname@Homeworldname\" automation \"automationname\"\n")  +
             "\n" +
             "[action]\n" +
             "    apply\n" +
-            "        Applies the specified element to the specified target selector.\n" +
+            Loc.T("        Applies the specified element to the specified target selector.\n") +
             "    remove\n" +
-            "        Removes the specified element to the specified target selector.\n" +
+            Loc.T("        Removes the specified element to the specified target selector.\n") +
             "    toggle\n" +
-            "        Toggles the specified element to the specified target selector.\n" +
+            Loc.T("        Toggles the specified element to the specified target selector.\n") +
             "\n" +
             "[target selector]\n" +
             "    self\n" +
-            "        Selects yourself as the designated target.\n" +
+            Loc.T("        Selects yourself as the designated target.\n") +
             "    target\n" +
-            "        Selects your target as the designated target.\n" +
+            Loc.T("        Selects your target as the designated target.\n") +
             "    \"Firstname Lastname\"\n" +
-            "        Selects your specified character as the designated target.\n" +
+            Loc.T("        Selects your specified character as the designated target.\n") +
             "    \"Firstname Lastname@Homeworld\"\n" +
-            "        Selects your specified character with the given homeworld as the designated target.\n" +
+            Loc.T("        Selects your specified character with the given homeworld as the designated target.\n") +
             "\n" +
             "[element type]\n" +
             "    moodle\n" +
-            "        Specifies that this command applies to Moodles.\n" +
+            Loc.T("        Specifies that this command applies to Moodles.\n") +
             "    preset\n" +
-            "        Specifies that this command applies to Presets.\n" +
+            Loc.T("        Specifies that this command applies to Presets.\n") +
             "    automation\n" +
-            "        Specifies that this command applies to Automation.\n" +
+            Loc.T("        Specifies that this command applies to Automation.\n") +
             "\n" +
             "[element name]\n" +
             "    \"GUID\"\n" +
-            "        The GUID of the element you want target.\n" +
+            Loc.T("        The GUID of the element you want target.\n") +
             "    \"ELEMENT NAME\"\n" +
-            "        The EXACT name of the element you want to target.\n" +
+            Loc.T("        The EXACT name of the element you want to target.\n") +
             "    \"all\"\n" +
-            "        Every element of the selected type.\n");
+            Loc.T("        Every element of the selected type.\n"));
     }
 
     private static Preset[] GetMyPreset(MoodleNameType moodleNameType)
@@ -351,11 +351,11 @@ public static class MoodleCommandProcessor
         {
             if(moodleNameType == MoodleNameType.Name)
             {
-                throw new MoodleChatException($"Preset with the name '{cString}' could not be found.");
+                throw new MoodleChatException(Loc.F("Preset with the name '{0}' could not be found.", cString));
             }
             else
             {
-                throw new MoodleChatException($"Preset with the GUID '{cString}' could not be found.");
+                throw new MoodleChatException(Loc.F("Preset with the GUID '{0}' could not be found.", cString));
             }
         }
 
@@ -396,11 +396,11 @@ public static class MoodleCommandProcessor
         {
             if(moodleNameType == MoodleNameType.Name)
             {
-                throw new MoodleChatException($"Moodle with the name '{cString}' could not be found.");
+                throw new MoodleChatException(Loc.F("Moodle with the name '{0}' could not be found.", cString));
             }
             else
             {
-                throw new MoodleChatException($"Moodle with the GUID '{cString}' could not be found.");
+                throw new MoodleChatException(Loc.F("Moodle with the GUID '{0}' could not be found.", cString));
             }
         }
 
@@ -445,11 +445,11 @@ public static class MoodleCommandProcessor
             {
                 if(Svc.Targets.Target == null)
                 {
-                    throw new MoodleChatException("No target selected.");
+                    throw new MoodleChatException(Loc.T("No target selected."));
                 }
                 else
                 {
-                    throw new MoodleChatException("Target is not a valid player.");
+                    throw new MoodleChatException(Loc.T("Target is not a valid player."));
                 }
             }
         }
@@ -493,7 +493,7 @@ public static class MoodleCommandProcessor
         var battleChara = CharacterManager.Instance()->LookupBattleCharaByName(userName, true, (short)homeworld);
         if(battleChara == null)
         {
-            throw new MoodleChatException($"Specified Target Selector '{playerString}' could not be found.");
+            throw new MoodleChatException(Loc.F("Specified Target Selector '{0}' could not be found.", playerString));
         }
 
         return (IPlayerCharacter)Svc.Objects.CreateObjectReference((nint)battleChara);
@@ -555,7 +555,7 @@ public static class MoodleCommandProcessor
         }
     }
 
-    private static void ThrowArgumentException() => throw new MoodleChatException("Missing arguments. Use \"/moodle help\" for more information.");
+    private static void ThrowArgumentException() => throw new MoodleChatException(Loc.T("Missing arguments. Use \"/moodle help\" for more information."));
 
     private static string GetCommandPart(string[] commandArgs, int location)
     {

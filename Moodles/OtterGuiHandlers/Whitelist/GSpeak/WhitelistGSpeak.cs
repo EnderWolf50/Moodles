@@ -18,7 +18,7 @@ public class WhitelistGSpeak : WhitelistItemSelectorGSpeak<WhitelistEntryGSpeak>
     protected override bool OnDraw(int i)
     {
         var p = C.WhitelistGSpeak[i];
-        var ret = ImGui.Selectable($"{p.PlayerName.Censor($"WhitelistEntry {i + 1}")}##{i}", CurrentIdx == i);
+        var ret = ImGui.Selectable($"{p.PlayerName.Censor(Loc.F("WhitelistEntry {0}", i + 1))}##{i}", CurrentIdx == i);
         return ret;
     }
 

@@ -10,11 +10,11 @@ public static class TabPresets
 {
     private static bool IsMoodleSelection = false;
     private static Guid CurrentDrag = Guid.Empty;
-    private static Dictionary<PresetApplicationType, string> ApplicationTypes = new()
+    private static Dictionary<PresetApplicationType, string> ApplicationTypes => new()
     {
-        [PresetApplicationType.ReplaceAll] = "Replace all current statuses",
-        [PresetApplicationType.UpdateExisting] = "Update duration of existing",
-        [PresetApplicationType.IgnoreExisting] = "Ignore existing",
+        [PresetApplicationType.ReplaceAll] = Loc.T("Replace all current statuses"),
+        [PresetApplicationType.UpdateExisting] = Loc.T("Update duration of existing"),
+        [PresetApplicationType.IgnoreExisting] = Loc.T("Ignore existing"),
     };
     private static string Filter = "";
 
@@ -46,7 +46,7 @@ public static class TabPresets
         if(!child || Selected == null)
             return;
         {
-            if(ImGui.Button("Apply to Yourself"))
+            if(ImGui.Button(Loc.T("Apply to Yourself")))
             {
                 Utils.GetMyStatusManager(Player.NameWithWorld).ApplyPreset(Selected);
             }
@@ -55,7 +55,7 @@ public static class TabPresets
             var isGSpeak = Svc.Targets.Target is IPlayerCharacter pc && Utils.GSpeakPlayerNames.Contains(pc.GetNameWithWorld());
             var dis = Svc.Targets.Target is not IPlayerCharacter;
             if(dis) ImGui.BeginDisabled();
-            var buttonText = dis ? "No Target Selected" : $"Apply to Target ({(isGSpeak ? "via GagSpeak" : "Locally")})";
+            var buttonText = dis ? Loc.T("No Target Selected") : Loc.F("Apply to Target ({0})", isGSpeak ? Loc.T("via GagSpeak") : Loc.T("Locally"));
             if(ImGui.Button(buttonText))
             {
                 try
@@ -80,22 +80,22 @@ public static class TabPresets
             ImGui.Separator();
 
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 150);
-            ImGui.InputTextWithHint("Rename Preset", "Give preset a name", ref Selected.Title, 100, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
+            ImGui.InputTextWithHint(Loc.T("Rename Preset"), Loc.T("Give preset a name"), ref Selected.Title, 100, C.Censor ? ImGuiInputTextFlags.Password : ImGuiInputTextFlags.None);
             if(ImGui.IsItemDeactivatedAfterEdit())
             {
                 P.IPCProcessor.PresetModified(Selected.GUID);
             }
 
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 150);
-            if (ImGuiEx.EnumCombo("Application Effect##on", ref Selected.ApplicationType, ApplicationTypes))
+            if (ImGuiEx.EnumCombo(Loc.T("Application Effect##on"), ref Selected.ApplicationType, ApplicationTypes))
             {
                 P.IPCProcessor.PresetModified(Selected.GUID);
             }
             ImGuiEx.SetNextItemFullWidth();
-            if(ImGui.BeginCombo("##addnew", "Add new Moodle..."))
+            if(ImGui.BeginCombo("##addnew", Loc.T("Add new Moodle...")))
             {
                 ImGuiEx.SetNextItemFullWidth();
-                ImGui.InputTextWithHint("##search", "Filter", ref Filter, 50);
+                ImGui.InputTextWithHint("##search", Loc.T("Filter"), ref Filter, 50);
                 foreach(var x in C.SavedStatuses)
                 {
                     if(!x.IsValid(out _)) continue;
@@ -222,8 +222,8 @@ public static class TabPresets
                 }
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"ID:");
-                ImGuiEx.HelpMarker("Used in commands to apply preset.");
+                ImGuiEx.TextV(Loc.T("ID:"));
+                ImGuiEx.HelpMarker(Loc.T("Used in commands to apply preset."));
                 ImGui.TableNextColumn();
                 ImGuiEx.SetNextItemFullWidth();
                 ImGui.InputText($"##id-text", Encoding.UTF8.GetBytes(Selected.ID), ImGuiInputTextFlags.ReadOnly);
