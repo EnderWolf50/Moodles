@@ -157,8 +157,19 @@ public class IPCProcessor : IDisposable
     [EzIPC]
     private int Version()
     {
-        return 3;
+        // Taiwan API 13: LoporritSync 1.13 only accepts version 1 and calls the version 1 names below.
+        return 1;
     }
+
+    // Taiwan API 13: version 1 names that LoporritSync 1.13 calls, beside the V2 names.
+    [EzIPC("GetStatusManagerByPtr")]
+    private string LegacyGetStatusManagerByPtr(nint ptr) => GetStatusManager(ptr);
+
+    [EzIPC("SetStatusManagerByPtr")]
+    private void LegacySetStatusManagerByPtr(nint ptr, string data) => SetStatusManager(ptr, data);
+
+    [EzIPC("ClearStatusManagerByPtr")]
+    private void LegacyClearStatusManagerByPtr(nint ptr) => ClearStatusManager(ptr);
 
     #region StatusManager
     /// <summary> 
